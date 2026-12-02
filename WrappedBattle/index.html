@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WRAPPED CLASH 2026 • Survey Top 100 Indonesia</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Syne for kinetic Wrapped typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Syne"', 'sans-serif'],
+          },
+          colors: {
+            wrapped: {
+              black: '#0E0E10',
+              card: '#18181C',
+              lime: '#1ED760',
+              purple: '#7D2AE8',
+              pink: '#FF2E93',
+              cyan: '#00F0FF',
+              yellow: '#FFE600',
+            }
+          },
+          animation: {
+            'pulse-fast': 'pulse 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 4s ease-in-out infinite',
+            'pop': 'pop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            pop: {
+              '0%': { opacity: '0', transform: 'scale(0.88) translateY(12px)' },
+              '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Spotify Wrapped 2026 Custom Aesthetic & Kinetic Layers */
+    body {
+      background-color: #0E0E10;
+      color: #FFFFFF;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle noise grain overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Wrapped Kinetic Ambient Blobs */
+    .ambient-blob-1 {
+      position: fixed;
+      top: -12%;
+      left: -10%;
+      width: 45vw;
+      height: 45vw;
+      max-width: 550px;
+      max-height: 550px;
+      background: radial-gradient(circle, rgba(125, 42, 232, 0.28) 0%, rgba(14, 14, 16, 0) 70%);
+      filter: blur(55px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ambient-blob-2 {
+      position: fixed;
+      bottom: -15%;
+      right: -10%;
+      width: 50vw;
+      height: 50vw;
+      max-width: 600px;
+      max-height: 600px;
+      background: radial-gradient(circle, rgba(30, 215, 96, 0.22) 0%, rgba(14, 14, 16, 0) 70%);
+      filter: blur(60px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Equalizer Bars Animation */
+    .eq-bar {
+      width: 4px;
+      border-radius: 9999px;
+      animation: eqBounce 0.9s ease-in-out infinite alternate;
+    }
+    .eq-bar:nth-child(1) { animation-delay: 0.1s; height: 10px; }
+    .eq-bar:nth-child(2) { animation-delay: 0.35s; height: 18px; }
+    .eq-bar:nth-child(3) { animation-delay: 0.2s; height: 14px; }
+    .eq-bar:nth-child(4) { animation-delay: 0.45s; height: 20px; }
+
+    @keyframes eqBounce {
+      0% { transform: scaleY(0.35); }
+      100% { transform: scaleY(1); }
+    }
+
+    /* Custom Scrollbar for Dropdown & History */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #141418;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #33333D;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1ED760;
+    }
+
+    /* Wrapped Striped Card Pattern */
+    .wrapped-stripes {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.04),
+        rgba(255, 255, 255, 0.04) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-wrapped-lime selection:text-black">
+  <!-- Visual Atmosphere Layers -->
+  <div class="noise-overlay"></div>
+  <div class="ambient-blob-1"></div>
+  <div class="ambient-blob-2"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast / Inline Notification Banner (Replaces alert()) -->
+  <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+    <div class="flex items-center gap-3 px-5 py-3 rounded-2xl bg-[#1E1E24] border border-wrapped-pink/60 shadow-2xl shadow-wrapped-pink/20 text-sm font-semibold text-white">
+      <span class="w-2.5 h-2.5 rounded-full bg-wrapped-pink animate-ping"></span>
+      <span id="toast-message">Pesan notifikasi</span>
+    </div>
+  </div>
+
+  <!-- Main App Wrapper -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6">
+
+    <!-- Top Navigation / Wrapped Header -->
+    <header class="flex items-center justify-between gap-4 bg-[#16161B]/90 backdrop-blur-md border border-white/10 rounded-3xl px-5 py-3.5 shadow-xl">
+      <div class="flex items-center gap-3">
+        <!-- Spotify-inspired Wrapped Badge -->
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-wrapped-lime via-wrapped-cyan to-wrapped-purple p-[2px]">
+          <div class="w-full h-full bg-[#121215] rounded-[14px] flex items-center justify-center gap-[3px]">
+            <span class="eq-bar bg-wrapped-lime"></span>
+            <span class="eq-bar bg-wrapped-cyan"></span>
+            <span class="eq-bar bg-wrapped-pink"></span>
+            <span class="eq-bar bg-wrapped-yellow"></span>
+          </div>
+        </div>
+        <h1 class="font-display text-lg sm:text-xl font-extrabold tracking-tight text-white">
+          WRAPPED <span class="text-wrapped-lime">CLASH 2026</span>
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Audio Synth Toggle -->
+        <button id="btn-sound-toggle" type="button" onclick="toggleSound()" class="flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-200 transition active:scale-95">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label" class="hidden sm:inline">SFX</span>
+        </button>
+
+        <!-- Reset Match Button -->
+        <button id="btn-reset-header" type="button" onclick="confirmResetModal()" class="hidden items-center gap-1.5 px-3 py-2 rounded-2xl bg-wrapped-pink/15 hover:bg-wrapped-pink/25 border border-wrapped-pink/40 text-xs font-bold text-wrapped-pink transition active:scale-95">
+          <span>↺</span>
+          <span>Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: SETUP LOBBY (CLEAN & MINIMALIST)                  -->
+    <!-- ========================================================= -->
+    <section id="view-setup" class="animate-pop">
+      <div class="max-w-lg mx-auto rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#23153C] via-[#17171D] to-[#12261B] border border-white/10 shadow-2xl space-y-6">
+        <div class="text-center space-y-2">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-wrapped-lime/15 border border-wrapped-lime/40 text-[11px] font-extrabold uppercase tracking-wider text-wrapped-lime">
+            887 LAGU • TOP 100 = POIN | &gt;100 = 0 POIN
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+            WRAPPED CLASH 2026
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Team 1 Input -->
+          <div class="p-4 rounded-2xl bg-wrapped-lime/10 border border-wrapped-lime/40">
+            <label for="input-team1" class="block text-xs font-extrabold uppercase tracking-wider text-wrapped-lime mb-2">
+              Kelompok 1
+            </label>
+            <input
+              id="input-team1"
+              type="text"
+              maxlength="24"
+              placeholder="Nama Kelompok 1"
+              value="Kelompok 1"
+              class="w-full px-4 py-3 rounded-xl bg-[#0E0E10] border border-white/15 text-white font-bold placeholder-zinc-500 focus:outline-none focus:border-wrapped-lime transition"
+            />
+          </div>
+
+          <div class="text-center">
+            <span class="px-3 py-1 rounded-full bg-white/10 font-display font-extrabold text-xs text-zinc-300">VS</span>
+          </div>
+
+          <!-- Team 2 Input -->
+          <div class="p-4 rounded-2xl bg-wrapped-pink/10 border border-wrapped-pink/40">
+            <label for="input-team2" class="block text-xs font-extrabold uppercase tracking-wider text-wrapped-pink mb-2">
+              Kelompok 2
+            </label>
+            <input
+              id="input-team2"
+              type="text"
+              maxlength="24"
+              placeholder="Nama Kelompok 2"
+              value="Kelompok 2"
+              class="w-full px-4 py-3 rounded-xl bg-[#0E0E10] border border-white/15 text-white font-bold placeholder-zinc-500 focus:outline-none focus:border-wrapped-pink transition"
+            />
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="startGame()"
+          class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-wrapped-lime to-wrapped-cyan text-black font-display font-extrabold text-lg tracking-wide shadow-lg shadow-wrapped-lime/25 hover:brightness-110 active:scale-[0.98] transition"
+        >
+          MULAI
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: ACTIVE GAMEPLAY ARENA                             -->
+    <!-- ========================================================= -->
+    <section id="view-game" class="hidden flex-col gap-6">
+
+      <!-- SCOREBOARD HEADER -->
+      <div class="rounded-3xl bg-[#16161C] border border-white/10 p-4 sm:p-5 shadow-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-center">
+          <!-- Team 1 Score Card -->
+          <div id="scorecard-team1" class="md:col-span-4 rounded-2xl p-3.5 bg-gradient-to-r from-wrapped-lime/20 to-transparent border border-wrapped-lime/40 flex items-center justify-between">
+            <div class="min-w-0 pr-2">
+              <h2 id="display-name-team1" class="font-display text-lg font-extrabold text-white truncate">Kelompok 1</h2>
+              <div id="stars-team1" class="flex items-center gap-1.5 mt-2">
+                <span class="w-6 h-2 rounded-full bg-white/15 transition-all"></span>
+                <span class="w-6 h-2 rounded-full bg-white/15 transition-all"></span>
+                <span class="w-6 h-2 rounded-full bg-white/15 transition-all"></span>
+              </div>
+            </div>
+            <span id="points-team1" class="font-display text-3xl font-extrabold text-wrapped-lime">0</span>
+          </div>
+
+          <!-- Center Round Indicator -->
+          <div class="md:col-span-3 flex flex-col items-center justify-center text-center py-1">
+            <span id="round-badge" class="px-4 py-1.5 rounded-full bg-wrapped-purple text-white font-display font-extrabold text-xs sm:text-sm tracking-wider">
+              ROUND 1
+            </span>
+            <span class="text-[10px] font-bold text-zinc-400 mt-1 uppercase tracking-widest">
+              RACE TO 3 WINS
+            </span>
+          </div>
+
+          <!-- Team 2 Score Card -->
+          <div id="scorecard-team2" class="md:col-span-4 rounded-2xl p-3.5 bg-gradient-to-l from-wrapped-pink/20 to-transparent border border-wrapped-pink/40 flex items-center justify-between">
+            <span id="points-team2" class="font-display text-3xl font-extrabold text-wrapped-pink">0</span>
+            <div class="min-w-0 pl-2 text-right">
+              <h2 id="display-name-team2" class="font-display text-lg font-extrabold text-white truncate">Kelompok 2</h2>
+              <div id="stars-team2" class="flex items-center justify-end gap-1.5 mt-2">
+                <span class="w-6 h-2 rounded-full bg-white/15 transition-all"></span>
+                <span class="w-6 h-2 rounded-full bg-white/15 transition-all"></span>
+                <span class="w-6 h-2 rounded-full bg-white/15 transition-all"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- ARENA STATE A: SELECTION & SECRET LOCK-IN               -->
+      <!-- ======================================================= -->
+      <div id="arena-selection" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- TEAM 1 PICK PANEL -->
+        <div id="panel-team1" class="rounded-3xl p-5 bg-[#18181F] border-2 border-wrapped-lime/40 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 id="panel-title-team1" class="font-display text-lg font-extrabold text-wrapped-lime truncate">Kelompok 1</h3>
+              <span id="status-badge-team1" class="px-2.5 py-0.5 rounded-full bg-wrapped-lime/15 text-wrapped-lime text-[11px] font-extrabold">
+                PILIH
+              </span>
+            </div>
+
+            <!-- Search Input Box -->
+            <div id="picker-box-team1" class="space-y-3">
+              <div class="relative">
+                <input
+                  id="search-team1"
+                  type="text"
+                  autocomplete="off"
+                  oninput="handleSearch(1)"
+                  onfocus="handleSearch(1)"
+                  placeholder="Cari judul lagu atau penyanyi..."
+                  class="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#0E0E10] border border-white/15 text-sm text-white font-semibold placeholder-zinc-500 focus:outline-none focus:border-wrapped-lime transition"
+                />
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400">🔍</span>
+              </div>
+
+              <!-- Dropdown Song Results -->
+              <div id="dropdown-team1" class="max-h-56 overflow-y-auto rounded-2xl bg-[#111115] border border-white/10 divide-y divide-white/5">
+              </div>
+
+              <!-- Selected Preview before Lock -->
+              <div id="preview-team1" class="hidden p-3 rounded-2xl bg-wrapped-lime/15 border border-wrapped-lime/40 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p id="preview-song-team1" class="text-sm font-extrabold text-white truncate">-</p>
+                  <p id="preview-artist-team1" class="text-xs text-zinc-300 truncate">-</p>
+                </div>
+                <button type="button" onclick="clearDraft(1)" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white shrink-0">
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <!-- Locked Secret Card -->
+            <div id="locked-card-team1" class="hidden py-10 px-4 rounded-2xl bg-wrapped-lime/10 border border-wrapped-lime/40 text-center flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-2xl bg-wrapped-lime text-black flex items-center justify-center text-xl font-black mb-2">
+                🔒
+              </div>
+              <h4 class="font-display text-lg font-extrabold text-white">TERKUNCI</h4>
+              <button type="button" onclick="unlockChoice(1)" class="mt-3 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-zinc-300 transition">
+                Ganti
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <button
+              id="btn-lock-team1"
+              type="button"
+              onclick="lockChoice(1)"
+              disabled
+              class="w-full py-3.5 px-5 rounded-2xl bg-wrapped-lime text-black font-display font-extrabold text-sm tracking-wide disabled:opacity-35 disabled:cursor-not-allowed hover:brightness-110 active:scale-[0.98] transition"
+            >
+              KUNCI
+            </button>
+          </div>
+        </div>
+
+        <!-- TEAM 2 PICK PANEL -->
+        <div id="panel-team2" class="rounded-3xl p-5 bg-[#18181F] border-2 border-wrapped-pink/40 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 id="panel-title-team2" class="font-display text-lg font-extrabold text-wrapped-pink truncate">Kelompok 2</h3>
+              <span id="status-badge-team2" class="px-2.5 py-0.5 rounded-full bg-wrapped-pink/15 text-wrapped-pink text-[11px] font-extrabold">
+                PILIH
+              </span>
+            </div>
+
+            <!-- Search Input Box -->
+            <div id="picker-box-team2" class="space-y-3">
+              <div class="relative">
+                <input
+                  id="search-team2"
+                  type="text"
+                  autocomplete="off"
+                  oninput="handleSearch(2)"
+                  onfocus="handleSearch(2)"
+                  placeholder="Cari judul lagu atau penyanyi..."
+                  class="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#0E0E10] border border-white/15 text-sm text-white font-semibold placeholder-zinc-500 focus:outline-none focus:border-wrapped-pink transition"
+                />
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400">🔍</span>
+              </div>
+
+              <!-- Dropdown Song Results -->
+              <div id="dropdown-team2" class="max-h-56 overflow-y-auto rounded-2xl bg-[#111115] border border-white/10 divide-y divide-white/5">
+              </div>
+
+              <!-- Selected Preview before Lock -->
+              <div id="preview-team2" class="hidden p-3 rounded-2xl bg-wrapped-pink/15 border border-wrapped-pink/40 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p id="preview-song-team2" class="text-sm font-extrabold text-white truncate">-</p>
+                  <p id="preview-artist-team2" class="text-xs text-zinc-300 truncate">-</p>
+                </div>
+                <button type="button" onclick="clearDraft(2)" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white shrink-0">
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <!-- Locked Secret Card -->
+            <div id="locked-card-team2" class="hidden py-10 px-4 rounded-2xl bg-wrapped-pink/10 border border-wrapped-pink/40 text-center flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-2xl bg-wrapped-pink text-white flex items-center justify-center text-xl font-black mb-2">
+                🔒
+              </div>
+              <h4 class="font-display text-lg font-extrabold text-white">TERKUNCI</h4>
+              <button type="button" onclick="unlockChoice(2)" class="mt-3 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-zinc-300 transition">
+                Ganti
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <button
+              id="btn-lock-team2"
+              type="button"
+              onclick="lockChoice(2)"
+              disabled
+              class="w-full py-3.5 px-5 rounded-2xl bg-wrapped-pink text-white font-display font-extrabold text-sm tracking-wide disabled:opacity-35 disabled:cursor-not-allowed hover:brightness-110 active:scale-[0.98] transition"
+            >
+              KUNCI
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVEAL TRIGGER BAR -->
+      <div id="reveal-trigger-box" class="hidden animate-pop rounded-3xl p-5 bg-gradient-to-r from-wrapped-purple via-[#5E17EB] to-wrapped-pink border border-white/25 text-center shadow-2xl">
+        <button
+          type="button"
+          onclick="revealRound()"
+          class="px-8 py-4 rounded-2xl bg-wrapped-yellow text-black font-display font-extrabold text-base sm:text-lg tracking-wider shadow-xl hover:scale-105 active:scale-95 transition"
+        >
+          ⚡ BUKA PERINGKAT
+        </button>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- ARENA STATE B: RANKING COMPARISON & REVEAL              -->
+      <!-- ======================================================= -->
+      <div id="arena-reveal" class="hidden animate-pop rounded-3xl p-6 bg-[#17171E] border border-white/15 shadow-2xl space-y-6">
+        <div class="text-center">
+          <span id="reveal-round-tag" class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-xs font-extrabold uppercase tracking-widest text-wrapped-cyan mb-2">
+            ROUND 1
+          </span>
+          <h3 id="reveal-headline" class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+            ...
+          </h3>
+        </div>
+
+        <!-- Side-by-Side Wrapped Rank Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+          <!-- Team 1 Revealed Card -->
+          <div id="reveal-card-team1" class="rounded-3xl p-5 bg-[#111115] border-2 border-white/15 flex flex-col justify-between relative overflow-hidden transition-all duration-500">
+            <div id="winner-crown-team1" class="hidden absolute top-4 right-4 px-3 py-1 rounded-full bg-wrapped-lime text-black font-display font-extrabold text-xs">
+              +1 POIN
+            </div>
+            <div id="zero-badge-team1" class="hidden absolute top-4 right-4 px-3 py-1 rounded-full bg-red-500/20 border border-red-500/50 text-red-400 font-display font-extrabold text-xs">
+              0 POIN
+            </div>
+
+            <div>
+              <span id="reveal-team1-label" class="text-xs font-extrabold uppercase tracking-widest text-wrapped-lime">KELOMPOK 1</span>
+              <h4 id="reveal-song-team1" class="font-display text-xl font-extrabold text-white mt-1.5">Judul Lagu</h4>
+              <p id="reveal-artist-team1" class="text-sm text-zinc-400 font-semibold mt-0.5">Artis</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+              <span id="reveal-status-team1" class="text-xs font-bold uppercase tracking-wider text-zinc-400">SURVEY 2026</span>
+              <span id="reveal-rank-team1" class="font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight text-right">#--</span>
+            </div>
+          </div>
+
+          <!-- Team 2 Revealed Card -->
+          <div id="reveal-card-team2" class="rounded-3xl p-5 bg-[#111115] border-2 border-white/15 flex flex-col justify-between relative overflow-hidden transition-all duration-500">
+            <div id="winner-crown-team2" class="hidden absolute top-4 right-4 px-3 py-1 rounded-full bg-wrapped-pink text-white font-display font-extrabold text-xs">
+              +1 POIN
+            </div>
+            <div id="zero-badge-team2" class="hidden absolute top-4 right-4 px-3 py-1 rounded-full bg-red-500/20 border border-red-500/50 text-red-400 font-display font-extrabold text-xs">
+              0 POIN
+            </div>
+
+            <div>
+              <span id="reveal-team2-label" class="text-xs font-extrabold uppercase tracking-widest text-wrapped-pink">KELOMPOK 2</span>
+              <h4 id="reveal-song-team2" class="font-display text-xl font-extrabold text-white mt-1.5">Judul Lagu</h4>
+              <p id="reveal-artist-team2" class="text-sm text-zinc-400 font-semibold mt-0.5">Artis</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+              <span id="reveal-status-team2" class="text-xs font-bold uppercase tracking-wider text-zinc-400">SURVEY 2026</span>
+              <span id="reveal-rank-team2" class="font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight text-right">#--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Round Button -->
+        <div class="flex justify-center pt-1">
+          <button
+            id="btn-next-round"
+            type="button"
+            onclick="proceedAfterReveal()"
+            class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-wrapped-lime to-wrapped-cyan text-black font-display font-extrabold text-sm sm:text-base tracking-wide shadow-lg hover:brightness-110 active:scale-95 transition"
+          >
+            <span id="btn-next-round-text">RONDE BERIKUTNYA</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- SURVEY HISTORY SECTION (COMPACT)                        -->
+      <!-- ======================================================= -->
+      <div class="rounded-3xl bg-[#15151B] border border-white/10 p-5 shadow-xl">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <h3 class="font-display text-base font-extrabold text-white">HISTORY SURVEY</h3>
+          <span id="history-count-badge" class="px-3 py-1 rounded-full bg-white/10 text-xs font-extrabold text-zinc-300">
+            0
+          </span>
+        </div>
+
+        <!-- Empty State -->
+        <div id="history-empty" class="py-5 text-center rounded-2xl bg-black/30 border border-dashed border-white/10">
+          <p class="text-xs font-semibold text-zinc-500">Belum ada lagu terpakai</p>
+        </div>
+
+        <!-- History Table -->
+        <div id="history-list-container" class="hidden overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 text-[11px] font-extrabold uppercase tracking-wider text-zinc-400">
+                <th class="py-2.5 px-3">Peringkat</th>
+                <th class="py-2.5 px-3">Lagu</th>
+                <th class="py-2.5 px-3 text-right">Kelompok</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody" class="divide-y divide-white/5 text-sm">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 3: VICTORY CHAMPION SCREEN                           -->
+  <!-- ========================================================= -->
+  <section id="view-victory" class="hidden animate-pop">
+    <div class="max-w-lg mx-auto rounded-3xl p-8 bg-gradient-to-br from-[#2A164B] via-[#17171E] to-[#123320] border-2 border-wrapped-lime/50 shadow-2xl text-center space-y-6">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-wrapped-yellow to-wrapped-lime text-4xl shadow-xl animate-float">
+        🏆
+      </div>
+
+      <div class="space-y-1.5">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-wrapped-lime/20 text-wrapped-lime text-xs font-extrabold uppercase tracking-widest">
+          CHAMPION 2026
+        </span>
+        <h2 id="victory-winner-name" class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          KELOMPOK 1
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <div class="p-4 rounded-2xl bg-black/40 border border-wrapped-lime/30">
+          <p id="victory-t1-name" class="text-xs font-bold text-wrapped-lime truncate">Kelompok 1</p>
+          <p id="victory-t1-score" class="font-display text-3xl font-extrabold text-white mt-1">3</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-black/40 border border-wrapped-pink/30">
+          <p id="victory-t2-name" class="text-xs font-bold text-wrapped-pink truncate">Kelompok 2</p>
+          <p id="victory-t2-score" class="font-display text-3xl font-extrabold text-white mt-1">0</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="resetGameToSetup()"
+        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-wrapped-lime to-wrapped-cyan text-black font-display font-extrabold text-base tracking-wide shadow-lg hover:brightness-110 active:scale-[0.98] transition"
+      >
+        MAIN LAGI
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- RESET CONFIRMATION MODAL                                  -->
+<!-- ========================================================= -->
+<div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+  <div class="max-w-sm w-full rounded-3xl p-6 bg-[#181820] border border-white/15 shadow-2xl text-center space-y-5 animate-pop">
+    <h3 class="font-display text-xl font-extrabold text-white">Reset Permainan?</h3>
+    <div class="grid grid-cols-2 gap-3">
+      <button
+        type="button"
+        onclick="closeConfirmModal()"
+        class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 text-sm font-bold text-zinc-200 transition"
+      >
+        Batal
+      </button>
+      <button
+        type="button"
+        onclick="resetGameToSetup()"
+        class="py-3 px-4 rounded-2xl bg-wrapped-pink hover:brightness-110 text-sm font-extrabold text-white transition"
+      >
+        Ya, Reset
+      </button>
+    </div>
+  </div>
+</div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC & EMBEDDED 887 POPULAR SONGS DATASET     -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. COMPLETE 887-SONG DATASET: [rank, title, artist, origin]
+    // Ranks 1-100 = Official Top 100 Indonesia 2026 | Ranks 101-892 = Popular Songs Outside Top 100 (0 Points)
+    const COMPACT_SONGS = [[1,"Ada titik-titik di ujung doa","Bruno Mars","Internasional"],[2,"Shape of My Heart","Backstreet Boys","Internasional"],[3,"everything u are","Hindia","Indonesia"],[4,"Sesi Potret","eńau, Ari Lesmana","Indonesia"],[5,"kota ini tak sama tanpamu","Nadhif Basalamah","Indonesia"],[6,"drop dead","Olivia Rodrigo","Internasional"],[7,"Terbuang Dalam Waktu","Barasuara","Indonesia"],[8,"The Fate of Ophelia","Taylor Swift","Internasional"],[9,"Die On This Hill","SIENNA SPIRO","Internasional"],[10,"Teh Hijau","Tulus","Indonesia"],[11,"Sedia Aku Sebelum Hujan","Idgitaf","Indonesia"],[12,"Tarot",".Feast","Indonesia"],[13,"Titik Nadir (feat. Monita Tahalea)","Kahitna","Indonesia"],[14,"Ini Abadi","Perunggu","Indonesia"],[15,"bergema sampai selamanya","Nadhif Basalamah","Indonesia"],[16,"SO ASU","Naykilla","Indonesia"],[17,"Bahagia Lagi","Piche Kota","Indonesia"],[18,"Berapa Kali Kita Akan Saling Memaafkan","Pamungkas","Indonesia"],[19,"Who Knows","Daniel Caesar","Internasional"],[20,"Jangan Paksa Rindu (Beda)","Ifan Seventeen","Indonesia"],[21,"Beauty and a Beat (feat. Nicki Minaj)","Justin Bieber","Internasional"],[22,"Alamak","Rizky Febian, Adrian Khalif","Indonesia"],[23,"Nina",".Feast","Indonesia"],[24,"MMG (My Mine Gueh)","Naykilla","Indonesia"],[25,"About You","The 1975","Internasional"],[26,"MALU MALU","dia, INDAHKUS","Indonesia"],[27,"Gemilang","Perunggu","Indonesia"],[28,"WILDFLOWER","Billie Eilish","Internasional"],[29,"Bintang 5","Tenxi, Jemsii","Indonesia"],[30,"33x","Perunggu","Indonesia"],[31,"Raindance","Dave, Tems","Internasional"],[32,"Dirimu Yang Dulu","Anggis Devaki","Indonesia"],[33,"SWIM","BTS","Internasional"],[34,"Kita Buat Menyenangkan","Bernadya","Indonesia"],[35,"the cure","Olivia Rodrigo","Internasional"],[36,"Kita Ke Sana","Hindia","Indonesia"],[37,"kota ini tak sama tanpamu (with Aziz Harun & Aisha Retno)","Nadhif Basalamah, Aziz Harun, Aisha Retno","Indonesia"],[38,"Backburner","NIKI","Indonesia"],[39,"2001x","Adrian Khalif","Indonesia"],[40,"Stuck with U","Ariana Grande, Justin Bieber","Internasional"],[41,"Adu Rayu","Yovie Widianto, Tulus, Glenn Fredly","Indonesia"],[42,"bittersweet","Madison Beer","Internasional"],[43,"The Man Who Can't Be Moved","The Script","Internasional"],[44,"hate that i made you love me","Ariana Grande","Internasional"],[45,"So Easy (To Fall In Love)","Olivia Dean","Internasional"],[46,"You'll Be In My Heart","NIKI","Indonesia"],[47,"Cincin","Hindia","Indonesia"],[48,"RUDE!","Hearts2Hearts","Internasional"],[49,"NPD","Akbar Chalay, Mingse","Indonesia"],[50,"Kasih Putih","Glenn Fredly","Indonesia"],[51,"Merry Christmas, Please Don't Call","Tidak tercantum jelas pada sumber","-"],[52,"BIRDS OF A FEATHER","Billie Eilish","Internasional"],[53,"Soulmate","Kahitna","Indonesia"],[54,"Firasat","Marcell","Indonesia"],[55,"Orang Baru Lebe Gacor","Ecko Show, Juan Reza, Chesylino","Indonesia"],[57,"Rumah Ke Rumah","Hindia","Indonesia"],[60,"1000X","Ghea Indrawari","Indonesia"],[62,"My Everything","Ariana Grande","Internasional"],[63,"Kasih Aba Aba","Naykilla, Tenxi, Jemsii","Indonesia"],[64,"Good Days","SZA","Internasional"],[65,"Dunia Yang Nanti","Raim Laode","Indonesia"],[66,"Sialan","Adrian Khalif, Juicy Luicy","Indonesia"],[67,"Aku Milikmu","Dewa 19","Indonesia"],[68,"EEEE A","dia","Indonesia"],[69,"Die With A Smile","Lady Gaga, Bruno Mars","Internasional"],[70,"thank u, next","Ariana Grande","Internasional"],[71,"Membasuh (feat. Rara Sekar)","Hindia","Indonesia"],[72,"Man I Need","Olivia Dean","Internasional"],[73,"Lampu Kuning","Juicy Luicy","Indonesia"],[74,"Pikiran Yang Matang","Perunggu","Indonesia"],[75,"The One That Got Away","Katy Perry","Internasional"],[76,"Iqro'","Raim Laode","Indonesia"],[77,"Almost Is Never Enough","Ariana Grande, Nathan Sykes","Internasional"],[78,"One Last Time","Ariana Grande","Internasional"],[79,"Folded","Kehlani","Internasional"],[80,"Favorite Girl","Justin Bieber","Internasional"],[81,"Locked Out of Heaven","Bruno Mars","Internasional"],[82,"Perfect","Ed Sheeran","Internasional"],[83,"Manchild","Sabrina Carpenter","Internasional"],[84,"stupid song","Olivia Rodrigo","Internasional"],[85,"All Too Well (10 Minute Version) [Taylor's Version] [From The Vault]","Taylor Swift","Internasional"],[86,"Jatuh Suka","Tulus","Indonesia"],[87,"7 rings","Ariana Grande","Internasional"],[89,"Opalite","Taylor Swift","Internasional"],[90,"Baby (feat. Ludacris)","Justin Bieber","Internasional"],[91,"Multo","Cup of Joe","Internasional"],[92,"When I Was Your Man","Bruno Mars","Internasional"],[93,"What Do You Mean?","Justin Bieber","Internasional"],[94,"Bawa Dia Kembali","Mahalini","Indonesia"],[95,"End of Beginning","Djo","Internasional"],[96,"mejikuhibiniu","Tenxi, suisei, Jemsii","Indonesia"],[97,"semua lagu cinta terdengar sama","Hindia","Indonesia"],[98,"Love Me Not","Ravyn Lenae","Internasional"],[99,"Gala bunga matahari","Sal Priadi","Indonesia"],[100,"Mangu (feat. Charita Utami)","Fourtwnty","Indonesia"],[101,"Sial","Mahalini","Indonesia"],[102,"Melawan Restu","Mahalini","Indonesia"],[103,"Sisa Rasa","Mahalini","Indonesia"],[104,"Kisah Sempurna","Mahalini","Indonesia"],[105,"Bohongi Hati","Mahalini","Indonesia"],[106,"Mati-Matian","Mahalini","Indonesia"],[107,"Janji Setia","Tiara Andini","Indonesia"],[108,"Usai","Tiara Andini","Indonesia"],[109,"Merasa Indah","Tiara Andini","Indonesia"],[110,"Gemintang Hatiku","Tiara Andini","Indonesia"],[111,"Buktikan","Tiara Andini, Vidi Aldiano","Indonesia"],[112,"Kupu-Kupu","Tiara Andini","Indonesia"],[113,"Sang Dewi","Lyodra, Andi Rianto","Indonesia"],[114,"Pesan Terakhir","Lyodra","Indonesia"],[115,"Tak Dianggap","Lyodra","Indonesia"],[116,"Ego","Lyodra","Indonesia"],[117,"Menyesal","Yovie Widianto, Lyodra, Tiara Andini, Ziva Magnolya","Indonesia"],[118,"Peri Cintaku","Ziva Magnolya","Indonesia"],[119,"Pilihan Yang Terbaik","Ziva Magnolya","Indonesia"],[120,"Munafik","Ziva Magnolya","Indonesia"],[121,"Tak Ingin Usai","Keisya Levronka","Indonesia"],[122,"Jadi Kekasihku Saja","Keisya Levronka","Indonesia"],[123,"Rumah Singgah","Fabio Asher","Indonesia"],[124,"Bertahan Terluka","Fabio Asher","Indonesia"],[125,"Tanpa Rasa Bersalah","Fabio Asher","Indonesia"],[126,"Mesin Waktu","Budi Doremi","Indonesia"],[127,"Melukis Senja","Budi Doremi","Indonesia"],[128,"Tolong","Budi Doremi","Indonesia"],[129,"Tak Kan Hilang","Budi Doremi","Indonesia"],[130,"Hati-Hati di Jalan","Tulus","Indonesia"],[131,"Monokrom","Tulus","Indonesia"],[132,"Sepatu","Tulus","Indonesia"],[133,"Pamit","Tulus","Indonesia"],[134,"Ruang Sendiri","Tulus","Indonesia"],[135,"Sewindu","Tulus","Indonesia"],[136,"Teman Hidup","Tulus","Indonesia"],[137,"Gajah","Tulus","Indonesia"],[138,"Jangan Cintai Aku Apa Adanya","Tulus","Indonesia"],[139,"Manusia Kuat","Tulus","Indonesia"],[140,"Interaksi","Tulus","Indonesia"],[141,"Tujuh Belas","Tulus","Indonesia"],[142,"Diri","Tulus","Indonesia"],[143,"Kelana","Tulus","Indonesia"],[144,"Nala","Tulus","Indonesia"],[145,"Kesempurnaan Cinta","Rizky Febian","Indonesia"],[146,"Cuek","Rizky Febian","Indonesia"],[147,"Mantra Cinta","Rizky Febian","Indonesia"],[148,"Makna Cinta","Rizky Febian","Indonesia"],[149,"Hingga Tua Bersama","Rizky Febian","Indonesia"],[150,"Bermuara","Rizky Febian, Mahalini","Indonesia"],[151,"Satu Bulan","Bernadya","Indonesia"],[152,"Kata Mereka Ini Berlebihan","Bernadya","Indonesia"],[153,"Untungnya, Hidup Harus Tetap Berjalan","Bernadya","Indonesia"],[154,"Apa Mungkin","Bernadya","Indonesia"],[155,"Lama-Lama","Bernadya","Indonesia"],[156,"Kini Mereka Tahu","Bernadya","Indonesia"],[157,"Lantas","Juicy Luicy","Indonesia"],[158,"Tampar","Juicy Luicy","Indonesia"],[159,"Terlalu Tinggi","Juicy Luicy","Indonesia"],[160,"Tanpa Tergesa","Juicy Luicy","Indonesia"],[161,"Mawar Jingga","Juicy Luicy","Indonesia"],[162,"Asing","Juicy Luicy","Indonesia"],[163,"Bukan Orangnya","Juicy Luicy","Indonesia"],[164,"Haha","Juicy Luicy","Indonesia"],[165,"Amin Paling Serius","Sal Priadi, Nadin Amizah","Indonesia"],[166,"Dari Planet Lain","Sal Priadi","Indonesia"],[167,"Kita Usahakan Rumah Itu","Sal Priadi","Indonesia"],[168,"Mesra-mesraannya kecil-kecilan dulu","Sal Priadi","Indonesia"],[169,"Bertaut","Nadin Amizah","Indonesia"],[170,"Sorai","Nadin Amizah","Indonesia"],[171,"Rumpang","Nadin Amizah","Indonesia"],[172,"Rayuan Perempuan Gila","Nadin Amizah","Indonesia"],[173,"Semua Aku Dirayakan","Nadin Amizah","Indonesia"],[174,"To the Bone","Pamungkas","Indonesia"],[175,"Kenangan Manis","Pamungkas","Indonesia"],[176,"One Only","Pamungkas","Indonesia"],[177,"Monolog","Pamungkas","Indonesia"],[178,"I Love You but I'm Letting Go","Pamungkas","Indonesia"],[179,"Secukupnya","Hindia","Indonesia"],[180,"Evaluasi","Hindia","Indonesia"],[181,"Besok Mungkin Kita Sampai","Hindia","Indonesia"],[182,"Dehidrasi","Hindia","Indonesia"],[183,"Nina (Acoustic)","Hindia","Indonesia"],[184,"Peradaban",".Feast","Indonesia"],[185,"Berita Kehilangan",".Feast","Indonesia"],[186,"Tarian Penghancur Raya",".Feast","Indonesia"],[187,"Kami Belum Tentu",".Feast","Indonesia"],[188,"Dalam Hitungan",".Feast","Indonesia"],[189,"Prematur","Perunggu","Indonesia"],[190,"Kalibata, 2012","Perunggu","Indonesia"],[191,"Biang Lara","Perunggu","Indonesia"],[192,"Tutur Batin","Yura Yunita","Indonesia"],[193,"Dunia Tipu-Tipu","Yura Yunita","Indonesia"],[194,"Cinta dan Rahasia","Yura Yunita, Glenn Fredly","Indonesia"],[195,"Harus Bahagia","Yura Yunita","Indonesia"],[196,"Tenang","Yura Yunita","Indonesia"],[197,"Kali Kedua","Raisa","Indonesia"],[198,"Mantan Terindah","Raisa","Indonesia"],[199,"Serba Salah","Raisa","Indonesia"],[200,"Apalah (Arti Menunggu)","Raisa","Indonesia"],[201,"Jatuh Hati","Raisa","Indonesia"],[202,"Could It Be","Raisa","Indonesia"],[203,"Bahasa Kalbu","Raisa, Andi Rianto","Indonesia"],[204,"Sadis","Afgan","Indonesia"],[205,"Terima Kasih Cinta","Afgan","Indonesia"],[206,"Bukan Cinta Biasa","Afgan","Indonesia"],[207,"Jodoh Pasti Bertemu","Afgan","Indonesia"],[208,"Panah Asmara","Afgan","Indonesia"],[209,"Tegar","Rossa","Indonesia"],[210,"Ayat-Ayat Cinta","Rossa","Indonesia"],[211,"Terlalu Cinta","Rossa","Indonesia"],[212,"Pudar","Rossa","Indonesia"],[213,"Hati Yang Kau Sakiti","Rossa","Indonesia"],[214,"Aku Yang Tersakiti","Judika","Indonesia"],[215,"Cinta Karena Cinta","Judika","Indonesia"],[216,"Bukan Dia Tapi Aku","Judika","Indonesia"],[217,"Putus Atau Terus","Judika","Indonesia"],[218,"Bagaimana Kalau Aku Tidak Baik-Baik Saja","Judika","Indonesia"],[219,"Aku Lelakimu","Virzha","Indonesia"],[220,"Tentang Rindu","Virzha","Indonesia"],[221,"Dia","Anji","Indonesia"],[222,"Menunggu Kamu","Anji","Indonesia"],[223,"Bidadari Tak Bersayap","Anji","Indonesia"],[224,"Surat Cinta Untuk Starla","Virgoun","Indonesia"],[225,"Bukti","Virgoun","Indonesia"],[226,"Selamat (Selamat Tinggal)","Virgoun, Audy","Indonesia"],[227,"Seluruh Nafas Ini","Last Child, Giselle","Indonesia"],[228,"Diary Depresiku","Last Child","Indonesia"],[229,"Pedih","Last Child","Indonesia"],[230,"Duka","Last Child","Indonesia"],[231,"Asal Kau Bahagia","Armada","Indonesia"],[232,"Pergi Pagi Pulang Pagi","Armada","Indonesia"],[233,"Harusnya Aku","Armada","Indonesia"],[234,"Mau Dibawa Kemana","Armada","Indonesia"],[235,"Kemarin","Seventeen","Indonesia"],[236,"Jaga Selalu Hatimu","Seventeen","Indonesia"],[237,"Selalu Mengalah","Seventeen","Indonesia"],[238,"Demi Waktu","Ungu","Indonesia"],[239,"Cinta Dalam Hati","Ungu","Indonesia"],[240,"Andai Ku Tahu","Ungu","Indonesia"],[241,"Tercipta Untukku","Ungu","Indonesia"],[242,"Separuh Aku","NOAH","Indonesia"],[243,"Yang Terdalam","NOAH","Indonesia"],[244,"Mungkin Nanti","Peterpan","Indonesia"],[245,"Ada Apa Denganmu","Peterpan","Indonesia"],[246,"Bintang Di Surga","Peterpan","Indonesia"],[247,"Topeng","Peterpan","Indonesia"],[248,"Kukatakan Dengan Indah","Peterpan","Indonesia"],[249,"Menghapus Jejakmu","Peterpan","Indonesia"],[250,"Dan","Sheila On 7","Indonesia"],[251,"Sephia","Sheila On 7","Indonesia"],[252,"Seberapa Pantas","Sheila On 7","Indonesia"],[253,"Kita","Sheila On 7","Indonesia"],[254,"Anugerah Terindah Yang Pernah Kumiliki","Sheila On 7","Indonesia"],[255,"Melompat Lebih Tinggi","Sheila On 7","Indonesia"],[256,"Hari Bersamanya","Sheila On 7","Indonesia"],[257,"Lapang Dada","Sheila On 7","Indonesia"],[258,"Film Favorit","Sheila On 7","Indonesia"],[259,"Kangen","Dewa 19","Indonesia"],[260,"Pupus","Dewa 19","Indonesia"],[261,"Risalah Hati","Dewa 19","Indonesia"],[262,"Separuh Nafas","Dewa 19","Indonesia"],[263,"Roman Picisan","Dewa 19","Indonesia"],[264,"Kamulah Satu-Satunya","Dewa 19","Indonesia"],[265,"Arjuna","Dewa 19","Indonesia"],[266,"Cemburu","Dewa 19","Indonesia"],[267,"11 Januari","GIGI","Indonesia"],[268,"Nakal","GIGI","Indonesia"],[269,"Janji","GIGI","Indonesia"],[270,"Sobat","Padi","Indonesia"],[271,"Kasih Tak Sampai","Padi","Indonesia"],[272,"Begitu Indah","Padi","Indonesia"],[273,"Menanti Sebuah Jawaban","Padi","Indonesia"],[274,"Ku Tak Bisa","Slank","Indonesia"],[275,"Terlalu Manis","Slank","Indonesia"],[276,"Virus","Slank","Indonesia"],[277,"Laskar Pelangi","Nidji","Indonesia"],[278,"Hapus Aku","Nidji","Indonesia"],[279,"Biarlah","Nidji","Indonesia"],[280,"Arti Sahabat","Nidji","Indonesia"],[281,"Cinta Ini Membunuhku","D'MASIV","Indonesia"],[282,"Jangan Menyerah","D'MASIV","Indonesia"],[283,"Merindukanmu","D'MASIV","Indonesia"],[284,"Di Antara Kalian","D'MASIV","Indonesia"],[285,"Ruang Rindu","Letto","Indonesia"],[286,"Sandaran Hati","Letto","Indonesia"],[287,"Permintaan Hati","Letto","Indonesia"],[288,"Sebenarnya Cinta","Letto","Indonesia"],[289,"Manusia Bodoh","ADA Band","Indonesia"],[290,"Haruskah Ku Mati","ADA Band","Indonesia"],[291,"Masih (Sahabatku Kekasihku)","ADA Band","Indonesia"],[292,"Cantik","Kahitna","Indonesia"],[293,"Cerita Cinta","Kahitna","Indonesia"],[294,"Tak Sebebas Merpati","Kahitna","Indonesia"],[295,"Untukku","Chrisye","Indonesia"],[296,"Kala Cinta Menggoda","Chrisye","Indonesia"],[297,"Seperti Yang Kau Minta","Chrisye","Indonesia"],[298,"Andai Aku Bisa","Chrisye","Indonesia"],[299,"Januari","Glenn Fredly","Indonesia"],[300,"Akhir Cerita Cinta","Glenn Fredly","Indonesia"],[301,"Sekali Ini Saja","Glenn Fredly","Indonesia"],[302,"Terserah","Glenn Fredly","Indonesia"],[303,"Pilihanku","MALIQ & D'Essentials","Indonesia"],[304,"Dia","MALIQ & D'Essentials","Indonesia"],[305,"Terdiam","MALIQ & D'Essentials","Indonesia"],[306,"Kita Bikin Romantis","MALIQ & D'Essentials","Indonesia"],[307,"Aduh","MALIQ & D'Essentials","Indonesia"],[308,"Pandangan Pertama","RAN","Indonesia"],[309,"Dekat di Hati","RAN","Indonesia"],[310,"Selamat Pagi","RAN","Indonesia"],[311,"Kulari Ke Pantai","RAN","Indonesia"],[312,"Siapkah Kau 'Tuk Jatuh Cinta Lagi","HIVI!","Indonesia"],[313,"Pelangi","HIVI!","Indonesia"],[314,"Remaja","HIVI!","Indonesia"],[315,"Orang Ke 3","HIVI!","Indonesia"],[316,"Indahnya Dirimu","HIVI!","Indonesia"],[317,"I Remember","Mocca","Indonesia"],[318,"Secret Admirer","Mocca","Indonesia"],[319,"Akad","Payung Teduh","Indonesia"],[320,"Untuk Perempuan Yang Sedang Di Pelukan","Payung Teduh","Indonesia"],[321,"Resah","Payung Teduh","Indonesia"],[322,"Zona Nyaman","Fourtwnty","Indonesia"],[323,"Fana Merah Jambu","Fourtwnty","Indonesia"],[324,"Aku Tenang","Fourtwnty","Indonesia"],[325,"Hitam Putih","Fourtwnty","Indonesia"],[326,"Celengan Rindu","Fiersa Besari","Indonesia"],[327,"Waktu Yang Salah","Fiersa Besari, Thantri","Indonesia"],[328,"April","Fiersa Besari","Indonesia"],[329,"Pelukku Untuk Pelikmu","Fiersa Besari","Indonesia"],[330,"Sampai Jadi Debu","Banda Neira","Indonesia"],[331,"Yang Patah Tumbuh, Yang Hilang Berganti","Banda Neira","Indonesia"],[332,"Anything You Want","Reality Club","Indonesia"],[333,"Is It The Answer?","Reality Club","Indonesia"],[334,"Alexandra","Reality Club","Indonesia"],[335,"In Your Eyes","Teddy Adhitya","Indonesia"],[336,"Pilu Membiru","Kunto Aji","Indonesia"],[337,"Terlalu Lama Sendiri","Kunto Aji","Indonesia"],[338,"Rehat","Kunto Aji","Indonesia"],[339,"Fine Today","Ardhito Pramono","Indonesia"],[340,"Bitterlove","Ardhito Pramono","Indonesia"],[341,"Sudah","Ardhito Pramono","Indonesia"],[342,"Cigarettes of Ours","Ardhito Pramono","Indonesia"],[343,"Takkan Terganti","Marcell","Indonesia"],[344,"Semusim","Marcell","Indonesia"],[345,"Peri Cintaku (Original)","Marcell","Indonesia"],[346,"Jangan","Marion Jola, Rayi Putra","Indonesia"],[347,"Rayu","Marion Jola, Laleilmanino","Indonesia"],[348,"Dengan Caraku","Arsy Widianto, Brisia Jodie","Indonesia"],[349,"Rindu Dalam Hati","Arsy Widianto, Brisia Jodie","Indonesia"],[350,"Janji Suci","Yovie & Nuno","Indonesia"],[351,"Menjaga Hati","Yovie & Nuno","Indonesia"],[352,"Dia Milikku","Yovie & Nuno","Indonesia"],[353,"Bila Rasaku Ini Rasamu","Kerispatih","Indonesia"],[354,"Tapi Bukan Aku","Kerispatih","Indonesia"],[355,"Demi Cinta","Kerispatih","Indonesia"],[356,"Kenangan Terindah","Samsons","Indonesia"],[357,"Naluri Lelaki","Samsons","Indonesia"],[358,"Rahasia Hati","Element","Indonesia"],[359,"Bersama Bintang","Drive","Indonesia"],[360,"Sandiwara Cinta","Repvblik","Indonesia"],[361,"Hanya Ingin Kau Tahu","Repvblik","Indonesia"],[362,"Cari Jodoh","Wali","Indonesia"],[363,"Baik-Baik Sayang","Wali","Indonesia"],[364,"Yank","Wali","Indonesia"],[365,"P.U.S.P.A","ST12","Indonesia"],[366,"Saat Terakhir","ST12","Indonesia"],[367,"Isabella","ST12","Indonesia"],[368,"Yolanda","Kangen Band","Indonesia"],[369,"Pujaan Hati","Kangen Band","Indonesia"],[370,"Tentang Aku, Kau Dan Dia","Kangen Band","Indonesia"],[371,"Lumpuhkan Ingatanku","Geisha","Indonesia"],[372,"Jika Cinta Dia","Geisha","Indonesia"],[373,"Dengarkan Curhatku","Vierratale","Indonesia"],[374,"Seandainya","Vierratale","Indonesia"],[375,"Rasa Ini","Vierratale","Indonesia"],[376,"Biarlah","Killing Me Inside","Indonesia"],[377,"Genit","Tipe-X","Indonesia"],[378,"Salam Rindu","Tipe-X","Indonesia"],[379,"Ya Sudahlah","Bondan Prakoso & Fade2Black","Indonesia"],[380,"Bunga","Bondan Prakoso & Fade2Black","Indonesia"],[381,"Komang","Raim Laode","Indonesia"],[382,"Lesung Pipi","Raim Laode","Indonesia"],[383,"Sempurna","Andra and The Backbone","Indonesia"],[384,"Main Hati","Andra and The Backbone","Indonesia"],[385,"Hitamku","Andra and The Backbone","Indonesia"],[386,"Lagu Rindu","Kerispatih","Indonesia"],[387,"Mungkin","Potret","Indonesia"],[388,"Bagaikan Langit","Potret","Indonesia"],[389,"Salah","Potret","Indonesia"],[390,"Tenda Biru","Desy Ratnasari","Indonesia"],[391,"Kangen (Acoustic)","Chrisye, Sophia Latjuba","Indonesia"],[392,"Menghitung Hari","Krisdayanti","Indonesia"],[393,"Cinta","Melly Goeslaw, Krisdayanti","Indonesia"],[394,"Ada Apa Dengan Cinta?","Melly Goeslaw, Eric","Indonesia"],[395,"Bunda","Melly Goeslaw","Indonesia"],[396,"Gantung","Melly Goeslaw","Indonesia"],[397,"Rungkad","Happy Asmara","Indonesia"],[398,"Ojo Dibandingke","Denny Caknan, Abah Lala","Indonesia"],[399,"Kartonyono Medot Janji","Denny Caknan","Indonesia"],[400,"Los Dol","Denny Caknan","Indonesia"],[401,"Satru","Denny Caknan, Happy Asmara","Indonesia"],[402,"Cundamani","Denny Caknan","Indonesia"],[403,"Nemen","GildCoustic","Indonesia"],[404,"Sanes","Guyon Waton, Denny Caknan","Indonesia"],[405,"Korban Janji","Guyon Waton","Indonesia"],[406,"Pamer Bojo","Didi Kempot","Indonesia"],[407,"Stasiun Balapan","Didi Kempot","Indonesia"],[408,"Sewu Kuto","Didi Kempot","Indonesia"],[409,"Kisinan 2","Masdddho","Indonesia"],[410,"Wirang","Denny Caknan","Indonesia"],[411,"Dumes","OMWAWES, Guyon Waton","Indonesia"],[412,"Lamunan","Wahyuni","Indonesia"],[413,"Tabola Bale","Silet Open Up, Jacson Zeran, Juan Reza, Diva Aurel","Indonesia"],[414,"Garam & Madu (Sakit Dadaku)","Tenxi, Naykilla, Jemsii","Indonesia"],[415,"Stecu Stecu","Faris Adam","Indonesia"],[416,"Pica Pica","Juan Reza","Indonesia"],[417,"Cruel Summer","Taylor Swift","Internasional"],[418,"Anti-Hero","Taylor Swift","Internasional"],[419,"Blank Space","Taylor Swift","Internasional"],[420,"Love Story","Taylor Swift","Internasional"],[421,"You Belong With Me","Taylor Swift","Internasional"],[422,"Lover","Taylor Swift","Internasional"],[423,"cardigan","Taylor Swift","Internasional"],[424,"august","Taylor Swift","Internasional"],[425,"Enchanted","Taylor Swift","Internasional"],[426,"Style","Taylor Swift","Internasional"],[427,"Shake It Off","Taylor Swift","Internasional"],[428,"Fortnight (feat. Post Malone)","Taylor Swift","Internasional"],[429,"Just the Way You Are","Bruno Mars","Internasional"],[430,"Grenade","Bruno Mars","Internasional"],[431,"That's What I Like","Bruno Mars","Internasional"],[432,"24K Magic","Bruno Mars","Internasional"],[433,"Talking to the Moon","Bruno Mars","Internasional"],[434,"It Will Rain","Bruno Mars","Internasional"],[435,"Marry You","Bruno Mars","Internasional"],[436,"Leave The Door Open","Bruno Mars, Anderson .Paak, Silk Sonic","Internasional"],[437,"APT.","ROSÉ, Bruno Mars","Internasional"],[438,"we can't be friends (wait for your love)","Ariana Grande","Internasional"],[439,"positions","Ariana Grande","Internasional"],[440,"7 rings (Remix)","Ariana Grande","Internasional"],[441,"Into You","Ariana Grande","Internasional"],[442,"Side To Side","Ariana Grande, Nicki Minaj","Internasional"],[443,"no tears left to cry","Ariana Grande","Internasional"],[444,"Santa Tell Me","Ariana Grande","Internasional"],[445,"Sorry","Justin Bieber","Internasional"],[446,"Love Yourself","Justin Bieber","Internasional"],[447,"Peaches","Justin Bieber, Daniel Caesar, Giveon","Internasional"],[448,"Ghost","Justin Bieber","Internasional"],[449,"Intentions","Justin Bieber, Quavo","Internasional"],[450,"Stay","The Kid LAROI, Justin Bieber","Internasional"],[451,"Blinding Lights","The Weeknd","Internasional"],[452,"Starboy","The Weeknd, Daft Punk","Internasional"],[453,"Save Your Tears","The Weeknd","Internasional"],[454,"Die For You","The Weeknd","Internasional"],[455,"The Hills","The Weeknd","Internasional"],[456,"I Feel It Coming","The Weeknd, Daft Punk","Internasional"],[457,"Timeless","The Weeknd, Playboi Carti","Internasional"],[458,"bad guy","Billie Eilish","Internasional"],[459,"lovely","Billie Eilish, Khalid","Internasional"],[460,"Happier Than Ever","Billie Eilish","Internasional"],[461,"What Was I Made For?","Billie Eilish","Internasional"],[462,"ocean eyes","Billie Eilish","Internasional"],[463,"LUNCH","Billie Eilish","Internasional"],[464,"drivers license","Olivia Rodrigo","Internasional"],[465,"good 4 u","Olivia Rodrigo","Internasional"],[466,"vampire","Olivia Rodrigo","Internasional"],[467,"deja vu","Olivia Rodrigo","Internasional"],[468,"traitor","Olivia Rodrigo","Internasional"],[469,"Espresso","Sabrina Carpenter","Internasional"],[470,"Please Please Please","Sabrina Carpenter","Internasional"],[471,"Nonsense","Sabrina Carpenter","Internasional"],[472,"Feather","Sabrina Carpenter","Internasional"],[473,"Shape of You","Ed Sheeran","Internasional"],[474,"Thinking Out Loud","Ed Sheeran","Internasional"],[475,"Photograph","Ed Sheeran","Internasional"],[476,"Shivers","Ed Sheeran","Internasional"],[477,"Bad Habits","Ed Sheeran","Internasional"],[478,"Yellow","Coldplay","Internasional"],[479,"Fix You","Coldplay","Internasional"],[480,"The Scientist","Coldplay","Internasional"],[481,"Viva La Vida","Coldplay","Internasional"],[482,"A Sky Full of Stars","Coldplay","Internasional"],[483,"Something Just Like This","The Chainsmokers, Coldplay","Internasional"],[484,"Paradise","Coldplay","Internasional"],[485,"My Universe","Coldplay, BTS","Internasional"],[486,"Sugar","Maroon 5","Internasional"],[487,"Memories","Maroon 5","Internasional"],[488,"Payphone","Maroon 5, Wiz Khalifa","Internasional"],[489,"Girls Like You","Maroon 5, Cardi B","Internasional"],[490,"Maps","Maroon 5","Internasional"],[491,"She Will Be Loved","Maroon 5","Internasional"],[492,"Señorita","Shawn Mendes, Camila Cabello","Internasional"],[493,"Treat You Better","Shawn Mendes","Internasional"],[494,"There's Nothing Holdin' Me Back","Shawn Mendes","Internasional"],[495,"Stitches","Shawn Mendes","Internasional"],[496,"Levitating","Dua Lipa","Internasional"],[497,"Don't Start Now","Dua Lipa","Internasional"],[498,"New Rules","Dua Lipa","Internasional"],[499,"Houdini","Dua Lipa","Internasional"],[500,"We Don't Talk Anymore","Charlie Puth, Selena Gomez","Internasional"],[501,"Attention","Charlie Puth","Internasional"],[502,"See You Again","Wiz Khalifa, Charlie Puth","Internasional"],[503,"One Call Away","Charlie Puth","Internasional"],[504,"As It Was","Harry Styles","Internasional"],[505,"Watermelon Sugar","Harry Styles","Internasional"],[506,"Adore You","Harry Styles","Internasional"],[507,"Sign of the Times","Harry Styles","Internasional"],[508,"Night Changes","One Direction","Internasional"],[509,"What Makes You Beautiful","One Direction","Internasional"],[510,"Story of My Life","One Direction","Internasional"],[511,"18","One Direction","Internasional"],[512,"Someone Like You","Adele","Internasional"],[513,"Easy On Me","Adele","Internasional"],[514,"Hello","Adele","Internasional"],[515,"Rolling in the Deep","Adele","Internasional"],[516,"Set Fire to the Rain","Adele","Internasional"],[517,"Stay With Me","Sam Smith","Internasional"],[518,"I'm Not The Only One","Sam Smith","Internasional"],[519,"Too Good At Goodbyes","Sam Smith","Internasional"],[520,"Unholy","Sam Smith, Kim Petras","Internasional"],[521,"Someone You Loved","Lewis Capaldi","Internasional"],[522,"Before You Go","Lewis Capaldi","Internasional"],[523,"All of Me","John Legend","Internasional"],[524,"If I Ain't Got You","Alicia Keys","Internasional"],[525,"Umbrella","Rihanna, JAY-Z","Internasional"],[526,"Diamonds","Rihanna","Internasional"],[527,"We Found Love","Rihanna, Calvin Harris","Internasional"],[528,"Halo","Beyoncé","Internasional"],[529,"Crazy In Love","Beyoncé, JAY-Z","Internasional"],[530,"God's Plan","Drake","Internasional"],[531,"One Dance","Drake, Wizkid, Kyla","Internasional"],[532,"Sunflower","Post Malone, Swae Lee","Internasional"],[533,"Circles","Post Malone","Internasional"],[534,"Congratulations","Post Malone, Quavo","Internasional"],[535,"FE!N","Travis Scott, Playboi Carti","Internasional"],[536,"goosebumps","Travis Scott","Internasional"],[537,"SICKO MODE","Travis Scott","Internasional"],[538,"Not Like Us","Kendrick Lamar","Internasional"],[539,"HUMBLE.","Kendrick Lamar","Internasional"],[540,"All The Stars","Kendrick Lamar, SZA","Internasional"],[541,"Kill Bill","SZA","Internasional"],[542,"Snooze","SZA","Internasional"],[543,"Saturn","SZA","Internasional"],[544,"Pink + White","Frank Ocean","Internasional"],[545,"Thinkin Bout You","Frank Ocean","Internasional"],[546,"Best Part","Daniel Caesar, H.E.R.","Internasional"],[547,"Get You","Daniel Caesar, Kali Uchis","Internasional"],[548,"Always","Daniel Caesar","Internasional"],[549,"Best Friend","Rex Orange County","Internasional"],[550,"Pluto Projector","Rex Orange County","Internasional"],[551,"I Like Me Better","Lauv","Internasional"],[552,"Paris in the Rain","Lauv","Internasional"],[553,"ILYSB","LANY","Internasional"],[554,"Malibu Nights","LANY","Internasional"],[555,"comethru","Jeremy Zucker","Internasional"],[556,"Heather","Conan Gray","Internasional"],[557,"Maniac","Conan Gray","Internasional"],[558,"Rush","Troye Sivan","Internasional"],[559,"Angel Baby","Troye Sivan","Internasional"],[560,"Royals","Lorde","Internasional"],[561,"Summertime Sadness","Lana Del Rey","Internasional"],[562,"Young And Beautiful","Lana Del Rey","Internasional"],[563,"Cinnamon Girl","Lana Del Rey","Internasional"],[564,"Say Yes To Heaven","Lana Del Rey","Internasional"],[565,"505","Arctic Monkeys","Internasional"],[566,"Do I Wanna Know?","Arctic Monkeys","Internasional"],[567,"I Wanna Be Yours","Arctic Monkeys","Internasional"],[568,"Sweater Weather","The Neighbourhood","Internasional"],[569,"Daddy Issues","The Neighbourhood","Internasional"],[570,"Softcore","The Neighbourhood","Internasional"],[571,"Apocalypse","Cigarettes After Sex","Internasional"],[572,"Sunsetz","Cigarettes After Sex","Internasional"],[573,"K.","Cigarettes After Sex","Internasional"],[574,"Creep","Radiohead","Internasional"],[575,"No Surprises","Radiohead","Internasional"],[576,"Don't Look Back In Anger","Oasis","Internasional"],[577,"Wonderwall","Oasis","Internasional"],[578,"Bohemian Rhapsody","Queen","Internasional"],[579,"Don't Stop Me Now","Queen","Internasional"],[580,"Here Comes The Sun","The Beatles","Internasional"],[581,"Hey Jude","The Beatles","Internasional"],[582,"Billie Jean","Michael Jackson","Internasional"],[583,"In the End","Linkin Park","Internasional"],[584,"Numb","Linkin Park","Internasional"],[585,"The Emptiness Machine","Linkin Park","Internasional"],[586,"Boulevard of Broken Dreams","Green Day","Internasional"],[587,"Wake Me Up When September Ends","Green Day","Internasional"],[588,"Welcome to the Black Parade","My Chemical Romance","Internasional"],[589,"Helena","My Chemical Romance","Internasional"],[590,"The Only Exception","Paramore","Internasional"],[591,"Still into You","Paramore","Internasional"],[592,"Dear God","Avenged Sevenfold","Internasional"],[593,"A Little Piece of Heaven","Avenged Sevenfold","Internasional"],[594,"Starlight","Muse","Internasional"],[595,"Believer","Imagine Dragons","Internasional"],[596,"Thunder","Imagine Dragons","Internasional"],[597,"Demons","Imagine Dragons","Internasional"],[598,"Counting Stars","OneRepublic","Internasional"],[599,"I Ain't Worried","OneRepublic","Internasional"],[600,"Closer","The Chainsmokers, Halsey","Internasional"],[601,"Wake Me Up","Avicii","Internasional"],[602,"Summer","Calvin Harris","Internasional"],[603,"Titanium","David Guetta, Sia","Internasional"],[604,"Happier","Marshmello, Bastille","Internasional"],[605,"Faded","Alan Walker","Internasional"],[606,"Stay","Zedd, Alessia Cara","Internasional"],[607,"Dynamite","BTS","Internasional"],[608,"Butter","BTS","Internasional"],[609,"Spring Day","BTS","Internasional"],[610,"Seven (feat. Latto)","Jung Kook","Internasional"],[611,"Standing Next to You","Jung Kook","Internasional"],[612,"Who","Jimin","Internasional"],[613,"Like Crazy","Jimin","Internasional"],[614,"How You Like That","BLACKPINK","Internasional"],[615,"Pink Venom","BLACKPINK","Internasional"],[616,"DDU-DU DDU-DU","BLACKPINK","Internasional"],[617,"Kill This Love","BLACKPINK","Internasional"],[618,"Mantra","JENNIE","Internasional"],[619,"Ditto","NewJeans","Internasional"],[620,"OMG","NewJeans","Internasional"],[621,"Hype Boy","NewJeans","Internasional"],[622,"Super Shy","NewJeans","Internasional"],[623,"Super","SEVENTEEN","Internasional"],[624,"MAESTRO","SEVENTEEN","Internasional"],[625,"God's Menu","Stray Kids","Internasional"],[626,"Chk Chk Boom","Stray Kids","Internasional"],[627,"What is Love?","TWICE","Internasional"],[628,"FANCY","TWICE","Internasional"],[629,"Love Shot","EXO","Internasional"],[630,"Kick It","NCT 127","Internasional"],[631,"Supernova","aespa","Internasional"],[632,"Armageddon","aespa","Internasional"],[633,"Whiplash","aespa","Internasional"],[634,"LOVE DIVE","IVE","Internasional"],[635,"I AM","IVE","Internasional"],[636,"ANTIFRAGILE","LE SSERAFIM","Internasional"],[637,"Perfect Night","LE SSERAFIM","Internasional"],[638,"Magnetic","ILLIT","Internasional"],[639,"Shinunoga E-Wa","Fujii Kaze","Internasional"],[640,"Matsuri","Fujii Kaze","Internasional"],[641,"Idol","YOASOBI","Internasional"],[642,"Yoru ni Kakeru","YOASOBI","Internasional"],[643,"Lemon","Kenshi Yonezu","Internasional"],[644,"KICK BACK","Kenshi Yonezu","Internasional"],[645,"Usseewa","Ado","Internasional"],[646,"Kaikai Kitan","Eve","Internasional"],[647,"Ao no Waltz","Eve","Internasional"],[648,"Suzume","RADWIMPS, Toaka","Internasional"],[649,"Sparkle","RADWIMPS","Internasional"],[650,"Gurenge","LiSA","Internasional"],[651,"Bling-Bang-Bang-Born","Creepy Nuts","Internasional"],[652,"Cupid","FIFTY FIFTY","Internasional"],[653,"golden hour","JVKE","Internasional"],[654,"until I found you","Stephen Sanchez","Internasional"],[655,"Dandelions","Ruth B.","Internasional"],[656,"Double Take","dhruv","Internasional"],[657,"Line Without a Hook","Ricky Montgomery","Internasional"],[658,"Mr Loverman","Ricky Montgomery","Internasional"],[659,"Here With Me","d4vd","Internasional"],[660,"Romantic Homicide","d4vd","Internasional"],[661,"my love mine all mine","Mitski","Internasional"],[662,"Washing Machine Heart","Mitski","Internasional"],[663,"Beautiful Things","Benson Boone","Internasional"],[664,"Lose Control","Teddy Swims","Internasional"],[665,"Too Sweet","Hozier","Internasional"],[666,"Take Me To Church","Hozier","Internasional"],[667,"A Bar Song (Tipsy)","Shaboozey","Internasional"],[668,"Good Luck, Babe!","Chappell Roan","Internasional"],[669,"HOT TO GO!","Chappell Roan","Internasional"],[670,"Sailor Song","Gigi Perez","Internasional"],[671,"That's So True","Gracie Abrams","Internasional"],[672,"I Love You, I'm Sorry","Gracie Abrams","Internasional"],[673,"Messy","Lola Young","Internasional"],[674,"luther","Kendrick Lamar, SZA","Internasional"],[675,"tv off","Kendrick Lamar","Internasional"],[676,"squabble up","Kendrick Lamar","Internasional"],[677,"Abracadabra","Lady Gaga","Internasional"],[678,"Bad Romance","Lady Gaga","Internasional"],[679,"Shallow","Lady Gaga, Bradley Cooper","Internasional"],[680,"Poker Face","Lady Gaga","Internasional"],[681,"Firework","Katy Perry","Internasional"],[682,"Roar","Katy Perry","Internasional"],[683,"Dark Horse","Katy Perry, Juicy J","Internasional"],[684,"Last Friday Night (T.G.I.F.)","Katy Perry","Internasional"],[685,"Teenage Dream","Katy Perry","Internasional"],[686,"I Kissed A Girl","Katy Perry","Internasional"],[687,"Wrecking Ball","Miley Cyrus","Internasional"],[688,"Flowers","Miley Cyrus","Internasional"],[689,"Party In The U.S.A.","Miley Cyrus","Internasional"],[690,"Havana","Camila Cabello, Young Thug","Internasional"],[691,"Without Me","Halsey","Internasional"],[692,"Cheap Thrills","Sia, Sean Paul","Internasional"],[693,"Chandelier","Sia","Internasional"],[694,"Unstoppable","Sia","Internasional"],[695,"Counting Stars (Acoustic)","OneRepublic","Internasional"],[696,"Apologize","Timbaland, OneRepublic","Internasional"],[697,"Payphone (Clean)","Maroon 5","Internasional"],[698,"animals","Maroon 5","Internasional"],[699,"Rude","MAGIC!","Internasional"],[700,"Cheerleader","OMI","Internasional"],[701,"Uptown Funk","Mark Ronson, Bruno Mars","Internasional"],[702,"Can't Stop the Feeling!","Justin Timberlake","Internasional"],[703,"Mirrors","Justin Timberlake","Internasional"],[704,"Happy","Pharrell Williams","Internasional"],[705,"Get Lucky","Daft Punk, Pharrell Williams","Internasional"],[706,"Starships","Nicki Minaj","Internasional"],[707,"Super Bass","Nicki Minaj","Internasional"],[708,"Numb / Encore","JAY-Z, Linkin Park","Internasional"],[709,"Lose Yourself","Eminem","Internasional"],[710,"Mockingbird","Eminem","Internasional"],[711,"Without Me","Eminem","Internasional"],[712,"Stan","Eminem, Dido","Internasional"],[713,"Stronger","Kanye West","Internasional"],[714,"Heartless","Kanye West","Internasional"],[715,"Runaway","Kanye West, Pusha T","Internasional"],[716,"Flashing Lights","Kanye West","Internasional"],[717,"See You Again","Tyler, The Creator, Kali Uchis","Internasional"],[718,"EARFQUAKE","Tyler, The Creator","Internasional"],[719,"telepatía","Kali Uchis","Internasional"],[720,"Redbone","Childish Gambino","Internasional"],[721,"3005","Childish Gambino","Internasional"],[722,"Location","Khalid","Internasional"],[723,"Young Dumb & Broke","Khalid","Internasional"],[724,"Eastside","benny blanco, Halsey, Khalid","Internasional"],[725,"Roses","The Chainsmokers, ROZES","Internasional"],[726,"Don't Let Me Down","The Chainsmokers, Daya","Internasional"],[727,"In the Name of Love","Martin Garrix, Bebe Rexha","Internasional"],[728,"Scared to Be Lonely","Martin Garrix, Dua Lipa","Internasional"],[729,"Animals","Martin Garrix","Internasional"],[730,"Clarity","Zedd, Foxes","Internasional"],[731,"The Middle","Zedd, Maren Morris, Grey","Internasional"],[732,"Lean On","Major Lazer, DJ Snake, MØ","Internasional"],[733,"Let Me Love You","DJ Snake, Justin Bieber","Internasional"],[734,"Taki Taki","DJ Snake, Selena Gomez, Ozuna, Cardi B","Internasional"],[735,"Despacito","Luis Fonsi, Daddy Yankee","Internasional"],[736,"Shape of You (Acoustic)","Ed Sheeran","Internasional"],[737,"Castle on the Hill","Ed Sheeran","Internasional"],[738,"Galway Girl","Ed Sheeran","Internasional"],[739,"Eyes Closed","Ed Sheeran","Internasional"],[740,"Sapphire","Ed Sheeran","Internasional"],[741,"Azizam","Ed Sheeran","Internasional"],[742,"Ordinary","Alex Warren","Internasional"],[743,"Carry You Home","Alex Warren","Internasional"],[744,"Burning Down","Alex Warren","Internasional"],[745,"Stargazing","Myles Smith","Internasional"],[746,"Nice To Meet You","Myles Smith","Internasional"],[747,"I Had Some Help","Post Malone, Morgan Wallen","Internasional"],[748,"Last Night","Morgan Wallen","Internasional"],[749,"Stick Season","Noah Kahan","Internasional"],[750,"Dial Drunk","Noah Kahan, Post Malone","Internasional"],[751,"vampire (live)","Olivia Rodrigo","Internasional"],[752,"obsessed","Olivia Rodrigo","Internasional"],[753,"bad idea right?","Olivia Rodrigo","Internasional"],[754,"get him back!","Olivia Rodrigo","Internasional"],[755,"Taste","Sabrina Carpenter","Internasional"],[756,"Bed Chem","Sabrina Carpenter","Internasional"],[757,"Juno","Sabrina Carpenter","Internasional"],[758,"Busy Woman","Sabrina Carpenter","Internasional"],[759,"360","Charli xcx","Internasional"],[760,"Apple","Charli xcx","Internasional"],[761,"Guess","Charli xcx, Billie Eilish","Internasional"],[762,"Von dutch","Charli xcx","Internasional"],[763,"we hug now","Sydney Rose","Internasional"],[764,"blue","yung kai","Internasional"],[765,"wildflower (live)","yung kai","Internasional"],[766,"Mangu (Acoustic)","Fourtwnty","Indonesia"],[767,"Kupu-Kupu (Remix)","Tiara Andini","Indonesia"],[768,"Bunga Hati","Salma Salsabil","Indonesia"],[769,"Menghargai Kata Rindu","Salma Salsabil","Indonesia"],[770,"Rumah","Salma Salsabil","Indonesia"],[771,"Bawa Dia Kembali (Acoustic)","Mahalini","Indonesia"],[772,"Bukan Untukku","Tiara Andini","Indonesia"],[773,"Tega","Tiara Andini","Indonesia"],[774,"Nanti Kita Seperti Ini","Batas Senja","Indonesia"],[775,"Menceritakanmu","Batas Senja","Indonesia"],[776,"Kita Bikin Romantis (Live)","MALIQ & D'Essentials","Indonesia"],[777,"Bertahan Atau Lepaskan","Fabio Asher","Indonesia"],[778,"Maher Zain - Rahmatun Lil'Alameen","Maher Zain","Internasional"],[779,"Insha Allah","Maher Zain","Internasional"],[780,"Baraka Allahu Lakuma","Maher Zain","Internasional"],[781,"Ya Nabi Salam Alayka","Maher Zain","Internasional"],[782,"Ramadhan","Maher Zain","Internasional"],[783,"Atouna El Toufoule","Remi Bandali","Internasional"],[784,"Lathi","Weird Genius, Sara Fajira","Indonesia"],[785,"Sweet Scar","Weird Genius, Prince Husein","Indonesia"],[786,"Gala Bunga Matahari (Acoustic)","Sal Priadi","Indonesia"],[787,"Kala Itu","Nadhif Basalamah","Indonesia"],[788,"Penjaga Hati","Nadhif Basalamah","Indonesia"],[789,"Tiba-Tiba","Quinn Salman","Indonesia"],[790,"Sang Penggoda","Tata Janeeta, Maia Estianty","Indonesia"],[791,"Aku Bukan Jodohnya","Tri Suaka","Indonesia"],[792,"Menua Bersamamu","Tri Suaka","Indonesia"],[793,"Buih Jadi Permadani","Zinidin Zidan, Tri Suaka","Indonesia"],[794,"Duri Duri","Ziell Ferdian, Tri Suaka","Indonesia"],[795,"Sakit Gigi","Meggy Z","Indonesia"],[796,"Kopi Dangdut","Fahmi Shahab","Indonesia"],[797,"Pecah Seribu","Elvy Sukaesih","Indonesia"],[798,"Begadang","Rhoma Irama","Indonesia"],[799,"Darah Muda","Rhoma Irama","Indonesia"],[800,"Judi","Rhoma Irama","Indonesia"],[801,"Terajana","Rhoma Irama","Indonesia"],[802,"Lagi Syantik","Siti Badriah","Indonesia"],[803,"Sayang","Via Vallen","Indonesia"],[804,"Pikir Keri","Via Vallen","Indonesia"],[805,"Bojo Galak","Nella Kharisma","Indonesia"],[806,"Jaran Goyang","Nella Kharisma","Indonesia"],[807,"Mendung Tanpo Udan","Ndarboy Genk","Indonesia"],[808,"Koyo Jogja Istimewa","Ndarboy Genk","Indonesia"],[809,"Cidro","Didi Kempot","Indonesia"],[810,"Kalih Welasku","Denny Caknan","Indonesia"],[811,"Sigar","Denny Caknan","Indonesia"],[812,"Sekti","Denny Caknan","Indonesia"],[813,"Gampil","Guyon Waton","Indonesia"],[814,"Pelanggaran","Guyon Waton","Indonesia"],[815,"Klebus","NGATMOMBILUNG","Indonesia"],[816,"Pingal","NGATMOMBILUNG","Indonesia"],[817,"Satru 2","Denny Caknan, Happy Asmara","Indonesia"],[818,"Cinta Terbaik","Cassandra","Indonesia"],[819,"Biar Aku Yang Pergi","Aldy Maldini","Indonesia"],[820,"Kamu","CJR","Indonesia"],[821,"Eeaaa","Coboy Junior","Indonesia"],[822,"Bahagia","GAC","Indonesia"],[823,"Galih & Ratna","GAC","Indonesia"],[824,"Cinta Pertama dan Terakhir","Sherina","Indonesia"],[825,"Pergilah Kau","Sherina","Indonesia"],[826,"Geregetan","Sherina","Indonesia"],[827,"Simfoni Yang Indah","Once Mekel","Indonesia"],[828,"Dealova","Once Mekel","Indonesia"],[829,"Kucinta Kau Apa Adanya","Once Mekel","Indonesia"],[830,"Aku Cinta Kau dan Dia","Ahmad Band","Indonesia"],[831,"Madu Tiga","Ahmad Dhani","Indonesia"],[832,"Munajat Cinta","The Rock","Indonesia"],[833,"Makhluk Tuhan Paling Sexy","Mulan Jameela","Indonesia"],[834,"Wonder Woman","Mulan Jameela","Indonesia"],[835,"Teman Tapi Mesra","Ratu","Indonesia"],[836,"Lelaki Buaya Darat","Ratu","Indonesia"],[837,"Buaya Darat","Ratu","Indonesia"],[838,"Aku Pasti Kembali","Pasto","Indonesia"],[839,"Tanya Hati","Pasto","Indonesia"],[840,"Jujur","Radja","Indonesia"],[841,"Cinderella","Radja","Indonesia"],[842,"Tulus","Radja","Indonesia"],[843,"Benci Bilang Cinta","Radja","Indonesia"],[844,"Butiran Debu","Rumor","Indonesia"],[845,"Hampa","Ari Lasso","Indonesia"],[846,"Rahasia Perempuan","Ari Lasso","Indonesia"],[847,"Mengejar Matahari","Ari Lasso","Indonesia"],[848,"Cinta Terakhir","Ari Lasso","Indonesia"],[849,"Arti Cinta","Ari Lasso","Indonesia"],[850,"Penjaga Hati (Acoustic)","Ari Lasso","Indonesia"],[851,"Aku Dan Dirimu","Ari Lasso, Bunga Citra Lestari","Indonesia"],[852,"Cinta Sejati","Bunga Citra Lestari","Indonesia"],[853,"Sunny (Cinta Pertama)","Bunga Citra Lestari","Indonesia"],[854,"Pernah Muda","Bunga Citra Lestari","Indonesia"],[855,"Kecewa","Bunga Citra Lestari","Indonesia"],[856,"Karena Kucinta Kau","Bunga Citra Lestari","Indonesia"],[857,"12 Tahun Terindah","Bunga Citra Lestari","Indonesia"],[858,"Tentang Kamu","Raisa","Indonesia"],[859,"Percayalah","Afgan, Raisa","Indonesia"],[860,"Bawalah Cintaku","Afgan","Indonesia"],[861,"Terima Kasih","Hal","Indonesia"],[862,"L","Hal","Indonesia"],[863,"Sungguh","Hal","Indonesia"],[864,"Takkan Berpaling Darimu","Rossa","Indonesia"],[865,"Ku Menunggu","Rossa","Indonesia"],[866,"Jangan Hilangkan Dia","Rossa","Indonesia"],[867,"Hey Ladies","Rossa","Indonesia"],[868,"Sakura","Rossa","Indonesia"],[869,"Kamu Yang Kutunggu","Rossa, Afgan","Indonesia"],[870,"Setia","Jikustik","Indonesia"],[871,"Puisi","Jikustik","Indonesia"],[872,"Saat Kau Tak Di Sini","Jikustik","Indonesia"],[873,"Malam Ini Tak Ingin Aku Sendiri","Pance Pondaag","Indonesia"],[874,"Kemesraan","Iwan Fals","Indonesia"],[875,"Bento","Iwan Fals","Indonesia"],[876,"Bongkar","Iwan Fals","Indonesia"],[877,"Ibu","Iwan Fals","Indonesia"],[878,"Yang Terlupakan","Iwan Fals","Indonesia"],[879,"Aku Bukan Pilihan","Iwan Fals","Indonesia"],[880,"Berita Kepada Kawan","Ebiet G. Ade","Indonesia"],[881,"Titip Rindu Buat Ayah","Ebiet G. Ade","Indonesia"],[882,"Untuk Kita Renungkan","Ebiet G. Ade","Indonesia"],[883,"Kupu-Kupu Kertas","Ebiet G. Ade","Indonesia"],[884,"Sepanjang Jalan Kenangan","Tetty Kadi","Indonesia"],[885,"widuri","Bob Tutupoly","Indonesia"],[886,"Esok Kan Masih Ada","Utha Likumahuwa","Indonesia"],[887,"Sesaat Kau Hadir","Utha Likumahuwa","Indonesia"],[888,"Galih dan Ratna","Chrisye","Indonesia"],[889,"Liliput","Chrisye","Indonesia"],[890,"Kisah Kasih Di Sekolah","Chrisye","Indonesia"],[891,"Badai Pasti Berlalu","Chrisye","Indonesia"],[892,"Pergilah Kasih","Chrisye","Indonesia"]];
+
+    // Parse [rank, title, artist, origin] into structured objects with numeric index
+    const SONGS_DB = COMPACT_SONGS.map(([rank, title, artist, origin], idx) => ({
+      index: idx,
+      id: `song_${rank}_${idx}`,
+      rank,
+      title,
+      artist,
+      origin,
+      inTop100: rank <= 100
+    }));
+
+    // 2. GAME STATE & CONSTANTS
+    const TARGET_WINS = 3;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    let gameState = {
+      team1Name: 'Kelompok 1',
+      team2Name: 'Kelompok 2',
+      team1Wins: 0,
+      team2Wins: 0,
+      currentRound: 1,
+      draft1: null,
+      draft2: null,
+      locked1: false,
+      locked2: false,
+      usedSongIds: new Set(),
+      history: [],
+      roundRecaps: []
+    };
+
+    // 3. WEB AUDIO SYNTH SFX (ZERO EXTERNAL DEPENDENCIES)
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) {
+        initAudio();
+        playTone(523.25, 'sine', 0.1);
+      }
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.15, delay = 0, volume = 0.14) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {
+        // Ignore audio autoplay restriction errors
+      }
+    }
+
+    function sfxLock() {
+      playTone(440, 'triangle', 0.1, 0, 0.14);
+      playTone(659.25, 'triangle', 0.14, 0.08, 0.16);
+    }
+
+    function sfxRevealDrum() {
+      [220, 261.63, 329.63, 392.0, 440, 523.25].forEach((freq, i) => {
+        playTone(freq, 'sawtooth', 0.09, i * 0.09, 0.08);
+      });
+    }
+
+    function sfxVictory() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => playTone(n, 'triangle', 0.28, i * 0.12, 0.18));
+    }
+
+    // 4. TOAST NOTIFICATION
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3000);
+    }
+
+    // 5. START GAME & INITIALIZE ARENA
+    function startGame() {
+      initAudio();
+      const t1Input = document.getElementById('input-team1').value.trim();
+      const t2Input = document.getElementById('input-team2').value.trim();
+
+      gameState = {
+        team1Name: t1Input || 'Kelompok 1',
+        team2Name: t2Input || 'Kelompok 2',
+        team1Wins: 0,
+        team2Wins: 0,
+        currentRound: 1,
+        draft1: null,
+        draft2: null,
+        locked1: false,
+        locked2: false,
+        usedSongIds: new Set(),
+        history: [],
+        roundRecaps: []
+      };
+
+      // Update labels
+      document.getElementById('display-name-team1').textContent = gameState.team1Name;
+      document.getElementById('display-name-team2').textContent = gameState.team2Name;
+      document.getElementById('panel-title-team1').textContent = gameState.team1Name;
+      document.getElementById('panel-title-team2').textContent = gameState.team2Name;
+
+      // Switch views
+      document.getElementById('view-setup').classList.add('hidden');
+      document.getElementById('view-victory').classList.add('hidden');
+      const gameView = document.getElementById('view-game');
+      gameView.classList.remove('hidden');
+      gameView.classList.add('flex');
+
+      const resetHeaderBtn = document.getElementById('btn-reset-header');
+      resetHeaderBtn.classList.remove('hidden');
+      resetHeaderBtn.classList.add('flex');
+
+      updateScoreboardUI();
+      renderHistoryUI();
+      setupRoundUI();
+      sfxLock();
+    }
+
+    // 6. SCOREBOARD & ROUND RESET UI
+    function updateScoreboardUI() {
+      document.getElementById('points-team1').textContent = gameState.team1Wins;
+      document.getElementById('points-team2').textContent = gameState.team2Wins;
+      document.getElementById('round-badge').textContent = `ROUND ${gameState.currentRound}`;
+
+      const stars1 = document.getElementById('stars-team1').children;
+      const stars2 = document.getElementById('stars-team2').children;
+
+      for (let i = 0; i < TARGET_WINS; i++) {
+        stars1[i].className = i < gameState.team1Wins
+          ? 'w-6 h-2 rounded-full bg-wrapped-lime shadow-sm shadow-wrapped-lime transition-all'
+          : 'w-6 h-2 rounded-full bg-white/15 transition-all';
+
+        const revIdx = TARGET_WINS - 1 - i;
+        stars2[revIdx].className = i < gameState.team2Wins
+          ? 'w-6 h-2 rounded-full bg-wrapped-pink shadow-sm shadow-wrapped-pink transition-all'
+          : 'w-6 h-2 rounded-full bg-white/15 transition-all';
+      }
+    }
+
+    function setupRoundUI() {
+      gameState.draft1 = null;
+      gameState.draft2 = null;
+      gameState.locked1 = false;
+      gameState.locked2 = false;
+
+      document.getElementById('arena-reveal').classList.add('hidden');
+      document.getElementById('reveal-trigger-box').classList.add('hidden');
+      document.getElementById('arena-selection').classList.remove('hidden');
+
+      [1, 2].forEach(teamNum => {
+        document.getElementById(`search-team${teamNum}`).value = '';
+        document.getElementById(`preview-team${teamNum}`).classList.add('hidden');
+        document.getElementById(`btn-lock-team${teamNum}`).disabled = true;
+        document.getElementById(`btn-lock-team${teamNum}`).classList.remove('hidden');
+        document.getElementById(`picker-box-team${teamNum}`).classList.remove('hidden');
+
+        const lockedCard = document.getElementById(`locked-card-team${teamNum}`);
+        lockedCard.classList.add('hidden');
+        lockedCard.classList.remove('flex');
+
+        const badge = document.getElementById(`status-badge-team${teamNum}`);
+        badge.textContent = 'PILIH';
+        badge.className = teamNum === 1
+          ? 'px-2.5 py-0.5 rounded-full bg-wrapped-lime/15 text-wrapped-lime text-[11px] font-extrabold'
+          : 'px-2.5 py-0.5 rounded-full bg-wrapped-pink/15 text-wrapped-pink text-[11px] font-extrabold';
+
+        handleSearch(teamNum);
+      });
+    }
+
+    // 7. SEARCH & FILTER SONGS (EVENT DELEGATION BY NUMERIC INDEX — SAFE FOR APOSTROPHES/QUOTES)
+    function handleSearch(teamNum) {
+      const dropdown = document.getElementById(`dropdown-team${teamNum}`);
+      dropdown.classList.remove('hidden');
+      const query = document.getElementById(`search-team${teamNum}`).value.toLowerCase().trim();
+
+      const filtered = SONGS_DB.filter(song => {
+        if (!query) return true;
+        return (
+          song.title.toLowerCase().includes(query) ||
+          song.artist.toLowerCase().includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        dropdown.innerHTML = `
+          <div class="p-4 text-center text-xs text-zinc-500">
+            Tidak ditemukan
+          </div>
+        `;
+        return;
+      }
+
+      dropdown.innerHTML = filtered.slice(0, 45).map(song => {
+        const isUsed = gameState.usedSongIds.has(song.id);
+        const isSelected = !isUsed && ((teamNum === 1 && gameState.draft1?.id === song.id) ||
+                           (teamNum === 2 && gameState.draft2?.id === song.id));
+
+        if (isUsed) {
+          return `
+            <div class="w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-3 opacity-45 cursor-not-allowed bg-black/20">
+              <div class="min-w-0">
+                <p class="text-xs sm:text-sm font-bold text-zinc-400 truncate line-through">${escapeHtml(song.title)}</p>
+                <p class="text-[11px] text-zinc-500 truncate">${escapeHtml(song.artist)}</p>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded bg-white/10 text-[10px] font-bold text-zinc-400">Sudah dipakai</span>
+            </div>
+          `;
+        }
+
+        const activeClass = isSelected
+          ? (teamNum === 1 ? 'bg-wrapped-lime/20 border-l-4 border-wrapped-lime' : 'bg-wrapped-pink/20 border-l-4 border-wrapped-pink')
+          : 'hover:bg-white/5';
+
+        return `
+          <button
+            type="button"
+            data-team="${teamNum}"
+            data-index="${song.index}"
+            class="song-option-btn w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-3 transition ${activeClass}"
+          >
+            <div class="min-w-0 pointer-events-none">
+              <p class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(song.title)}</p>
+              <p class="text-[11px] text-zinc-400 truncate">${escapeHtml(song.artist)}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDraftSong(teamNum, songIndex) {
+      const song = SONGS_DB[songIndex];
+      if (!song || gameState.usedSongIds.has(song.id)) return;
+
+      if (teamNum === 1) {
+        gameState.draft1 = song;
+      } else {
+        gameState.draft2 = song;
+      }
+
+      document.getElementById(`preview-song-team${teamNum}`).textContent = song.title;
+      document.getElementById(`preview-artist-team${teamNum}`).textContent = song.artist;
+      document.getElementById(`preview-team${teamNum}`).classList.remove('hidden');
+      document.getElementById(`btn-lock-team${teamNum}`).disabled = false;
+
+      playTone(440, 'sine', 0.08);
+      handleSearch(teamNum);
+    }
+
+    function clearDraft(teamNum) {
+      if (teamNum === 1) gameState.draft1 = null;
+      else gameState.draft2 = null;
+
+      const searchInput = document.getElementById(`search-team${teamNum}`);
+      searchInput.value = '';
+      document.getElementById(`preview-team${teamNum}`).classList.add('hidden');
+      document.getElementById(`btn-lock-team${teamNum}`).disabled = true;
+      handleSearch(teamNum);
+    }
+
+    // Event Delegation & Keyboard/Outside Click Handlers
+    document.addEventListener('click', (e) => {
+      const optionBtn = e.target.closest('.song-option-btn');
+      if (optionBtn) {
+        const teamNum = Number(optionBtn.dataset.team);
+        const songIndex = Number(optionBtn.dataset.index);
+        selectDraftSong(teamNum, songIndex);
+        return;
+      }
+
+      [1, 2].forEach(teamNum => {
+        const searchEl = document.getElementById(`search-team${teamNum}`);
+        const dropdownEl = document.getElementById(`dropdown-team${teamNum}`);
+        if (searchEl && dropdownEl && !searchEl.contains(e.target) && !dropdownEl.contains(e.target)) {
+          dropdownEl.classList.add('hidden');
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        [1, 2].forEach(teamNum => {
+          const dropdownEl = document.getElementById(`dropdown-team${teamNum}`);
+          if (dropdownEl) dropdownEl.classList.add('hidden');
+        });
+        closeConfirmModal();
+      } else if (e.key === 'Enter') {
+        [1, 2].forEach(teamNum => {
+          const searchEl = document.getElementById(`search-team${teamNum}`);
+          const dropdownEl = document.getElementById(`dropdown-team${teamNum}`);
+          if (document.activeElement === searchEl && dropdownEl && !dropdownEl.classList.contains('hidden')) {
+            e.preventDefault();
+            const firstOption = dropdownEl.querySelector('.song-option-btn');
+            if (firstOption) {
+              selectDraftSong(teamNum, Number(firstOption.dataset.index));
+              dropdownEl.classList.add('hidden');
+            }
+          }
+        });
+      }
+    });
+
+    // 8. SECRET LOCK-IN MECHANISM
+    function lockChoice(teamNum) {
+      const draft = teamNum === 1 ? gameState.draft1 : gameState.draft2;
+      if (!draft) return;
+
+      // Prevent both teams from locking the exact same song in the same round
+      if (teamNum === 1 && gameState.locked2 && gameState.draft2?.id === draft.id) {
+        showToast('Lagu ini sudah dikunci lawan! Pilih lagu lain.');
+        return;
+      }
+      if (teamNum === 2 && gameState.locked1 && gameState.draft1?.id === draft.id) {
+        showToast('Lagu ini sudah dikunci lawan! Pilih lagu lain.');
+        return;
+      }
+
+      if (teamNum === 1) gameState.locked1 = true;
+      else gameState.locked2 = true;
+
+      sfxLock();
+
+      // Hide picker, show secret locked card
+      document.getElementById(`picker-box-team${teamNum}`).classList.add('hidden');
+      document.getElementById(`btn-lock-team${teamNum}`).classList.add('hidden');
+
+      const lockedCard = document.getElementById(`locked-card-team${teamNum}`);
+      lockedCard.classList.remove('hidden');
+      lockedCard.classList.add('flex');
+
+      const badge = document.getElementById(`status-badge-team${teamNum}`);
+      badge.textContent = '🔒 TERKUNCI';
+      badge.className = 'px-2.5 py-0.5 rounded-full bg-wrapped-yellow/20 text-wrapped-yellow text-[11px] font-extrabold';
+
+      checkBothLocked();
+    }
+
+    function unlockChoice(teamNum) {
+      if (teamNum === 1) gameState.locked1 = false;
+      else gameState.locked2 = false;
+
+      document.getElementById(`locked-card-team${teamNum}`).classList.add('hidden');
+      document.getElementById(`locked-card-team${teamNum}`).classList.remove('flex');
+      document.getElementById(`picker-box-team${teamNum}`).classList.remove('hidden');
+      document.getElementById(`btn-lock-team${teamNum}`).classList.remove('hidden');
+
+      const badge = document.getElementById(`status-badge-team${teamNum}`);
+      badge.textContent = 'PILIH';
+      badge.className = teamNum === 1
+        ? 'px-2.5 py-0.5 rounded-full bg-wrapped-lime/15 text-wrapped-lime text-[11px] font-extrabold'
+        : 'px-2.5 py-0.5 rounded-full bg-wrapped-pink/15 text-wrapped-pink text-[11px] font-extrabold';
+
+      document.getElementById('reveal-trigger-box').classList.add('hidden');
+    }
+
+    function checkBothLocked() {
+      const triggerBox = document.getElementById('reveal-trigger-box');
+      if (gameState.locked1 && gameState.locked2) {
+        triggerBox.classList.remove('hidden');
+        triggerBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        triggerBox.classList.add('hidden');
+      }
+    }
+
+    // 9. DRAMATIC REVEAL & RANK COMPARISON
+    function revealRound() {
+      const s1 = gameState.draft1;
+      const s2 = gameState.draft2;
+      if (!s1 || !s2) return;
+
+      sfxRevealDrum();
+
+      // Switch from selection view to reveal view
+      document.getElementById('arena-selection').classList.add('hidden');
+      document.getElementById('reveal-trigger-box').classList.add('hidden');
+      const revealArena = document.getElementById('arena-reveal');
+      revealArena.classList.remove('hidden');
+
+      document.getElementById('reveal-round-tag').textContent = `ROUND ${gameState.currentRound}`;
+      document.getElementById('reveal-team1-label').textContent = gameState.team1Name;
+      document.getElementById('reveal-team2-label').textContent = gameState.team2Name;
+
+      document.getElementById('reveal-song-team1').textContent = s1.title;
+      document.getElementById('reveal-artist-team1').textContent = s1.artist;
+
+      document.getElementById('reveal-song-team2').textContent = s2.title;
+      document.getElementById('reveal-artist-team2').textContent = s2.artist;
+
+      // Reset card highlight styles before count animation
+      const card1 = document.getElementById('reveal-card-team1');
+      const card2 = document.getElementById('reveal-card-team2');
+      card1.className = 'rounded-3xl p-5 bg-[#111115] border-2 border-white/15 flex flex-col justify-between relative overflow-hidden transition-all duration-500';
+      card2.className = 'rounded-3xl p-5 bg-[#111115] border-2 border-white/15 flex flex-col justify-between relative overflow-hidden transition-all duration-500';
+      document.getElementById('winner-crown-team1').classList.add('hidden');
+      document.getElementById('winner-crown-team2').classList.add('hidden');
+      document.getElementById('zero-badge-team1').classList.add('hidden');
+      document.getElementById('zero-badge-team2').classList.add('hidden');
+      document.getElementById('reveal-status-team1').textContent = 'SURVEY 2026';
+      document.getElementById('reveal-status-team2').textContent = 'SURVEY 2026';
+      document.getElementById('btn-next-round').disabled = true;
+
+      // Rolling number suspense animation
+      const rankEl1 = document.getElementById('reveal-rank-team1');
+      const rankEl2 = document.getElementById('reveal-rank-team2');
+      rankEl1.className = 'font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight text-right';
+      rankEl2.className = 'font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight text-right';
+
+      let ticks = 0;
+      const rollInterval = setInterval(() => {
+        ticks++;
+        rankEl1.textContent = `#${Math.floor(Math.random() * 100) + 1}`;
+        rankEl2.textContent = `#${Math.floor(Math.random() * 100) + 1}`;
+
+        if (ticks >= 14) {
+          clearInterval(rollInterval);
+          finalizeRevealResult(s1, s2);
+        }
+      }, 55);
+    }
+
+    function finalizeRevealResult(s1, s2) {
+      const rankEl1 = document.getElementById('reveal-rank-team1');
+      const rankEl2 = document.getElementById('reveal-rank-team2');
+      const statusEl1 = document.getElementById('reveal-status-team1');
+      const statusEl2 = document.getElementById('reveal-status-team2');
+      const card1 = document.getElementById('reveal-card-team1');
+      const card2 = document.getElementById('reveal-card-team2');
+
+      const s1InTop100 = s1.rank <= 100;
+      const s2InTop100 = s2.rank <= 100;
+
+      // Display rank or DI LUAR TOP 100 (> #100)
+      if (s1InTop100) {
+        rankEl1.textContent = `#${s1.rank}`;
+        statusEl1.textContent = 'TOP 100';
+      } else {
+        rankEl1.textContent = '> #100';
+        statusEl1.textContent = 'DI LUAR TOP 100';
+      }
+
+      if (s2InTop100) {
+        rankEl2.textContent = `#${s2.rank}`;
+        statusEl2.textContent = 'TOP 100';
+      } else {
+        rankEl2.textContent = '> #100';
+        statusEl2.textContent = 'DI LUAR TOP 100';
+      }
+
+      let winnerTeam = 0;
+
+      // Scoring Logic:
+      // - Top 100 always beats >100 (+1 POIN vs 0 POIN)
+      // - Both Top 100 -> smaller rank wins (+1 POIN vs 0 POIN)
+      // - Both >100 -> BOTH get 0 POIN!
+      if (!s1InTop100 && !s2InTop100) {
+        winnerTeam = 0;
+        card1.classList.add('border-red-500/40', 'opacity-75');
+        card2.classList.add('border-red-500/40', 'opacity-75');
+        rankEl1.className = 'font-display text-3xl sm:text-4xl font-extrabold text-red-400 tracking-tight text-right';
+        rankEl2.className = 'font-display text-3xl sm:text-4xl font-extrabold text-red-400 tracking-tight text-right';
+        document.getElementById('zero-badge-team1').classList.remove('hidden');
+        document.getElementById('zero-badge-team2').classList.remove('hidden');
+        document.getElementById('reveal-headline').innerHTML = `<span class="text-red-400">0 POIN • DI LUAR TOP 100</span>`;
+        playTone(180, 'sawtooth', 0.25, 0, 0.12);
+      } else if (s1InTop100 && (!s2InTop100 || s1.rank < s2.rank)) {
+        winnerTeam = 1;
+        gameState.team1Wins++;
+        card1.classList.add('border-wrapped-lime', 'bg-gradient-to-br', 'from-wrapped-lime/20', 'to-[#111115]', 'shadow-2xl', 'shadow-wrapped-lime/20');
+        card2.classList.add('opacity-65');
+        rankEl1.className = 'font-display text-4xl sm:text-5xl font-extrabold text-wrapped-lime tracking-tight text-right';
+        rankEl2.className = s2InTop100
+          ? 'font-display text-4xl sm:text-5xl font-extrabold text-zinc-400 tracking-tight text-right'
+          : 'font-display text-3xl sm:text-4xl font-extrabold text-red-400 tracking-tight text-right';
+        document.getElementById('winner-crown-team1').classList.remove('hidden');
+        document.getElementById('zero-badge-team2').classList.remove('hidden');
+        document.getElementById('reveal-headline').innerHTML = `<span class="text-wrapped-lime">${escapeHtml(gameState.team1Name)}</span> +1 POIN`;
+        playTone(880, 'triangle', 0.3, 0, 0.16);
+      } else {
+        winnerTeam = 2;
+        gameState.team2Wins++;
+        card2.classList.add('border-wrapped-pink', 'bg-gradient-to-br', 'from-wrapped-pink/20', 'to-[#111115]', 'shadow-2xl', 'shadow-wrapped-pink/20');
+        card1.classList.add('opacity-65');
+        rankEl2.className = 'font-display text-4xl sm:text-5xl font-extrabold text-wrapped-pink tracking-tight text-right';
+        rankEl1.className = s1InTop100
+          ? 'font-display text-4xl sm:text-5xl font-extrabold text-zinc-400 tracking-tight text-right'
+          : 'font-display text-3xl sm:text-4xl font-extrabold text-red-400 tracking-tight text-right';
+        document.getElementById('winner-crown-team2').classList.remove('hidden');
+        document.getElementById('zero-badge-team1').classList.remove('hidden');
+        document.getElementById('reveal-headline').innerHTML = `<span class="text-wrapped-pink">${escapeHtml(gameState.team2Name)}</span> +1 POIN`;
+        playTone(880, 'triangle', 0.3, 0, 0.16);
+      }
+
+      // Lock both songs in History so they cannot be guessed again
+      gameState.usedSongIds.add(s1.id);
+      gameState.usedSongIds.add(s2.id);
+
+      const roundLabel = winnerTeam === 0 ? `Round ${gameState.currentRound} (Seri - 0 Poin)` : `Round ${gameState.currentRound}`;
+
+      gameState.history.unshift(
+        {
+          round: gameState.currentRound,
+          roundLabel,
+          teamNum: 2,
+          teamName: gameState.team2Name,
+          song: s2,
+          wonRound: winnerTeam === 2
+        },
+        {
+          round: gameState.currentRound,
+          roundLabel,
+          teamNum: 1,
+          teamName: gameState.team1Name,
+          song: s1,
+          wonRound: winnerTeam === 1
+        }
+      );
+
+      gameState.roundRecaps.push({
+        round: gameState.currentRound,
+        song1: s1,
+        song2: s2,
+        winnerTeam
+      });
+
+      updateScoreboardUI();
+      renderHistoryUI();
+
+      // Update Next Button Label if someone reached 3 wins!
+      const btnNext = document.getElementById('btn-next-round');
+      const btnNextText = document.getElementById('btn-next-round-text');
+      btnNext.disabled = false;
+
+      if (gameState.team1Wins >= TARGET_WINS || gameState.team2Wins >= TARGET_WINS) {
+        btnNextText.textContent = 'LIHAT JUARA';
+      } else {
+        btnNextText.textContent = 'RONDE BERIKUTNYA';
+      }
+    }
+
+    function proceedAfterReveal() {
+      if (gameState.team1Wins >= TARGET_WINS || gameState.team2Wins >= TARGET_WINS) {
+        showVictoryScreen();
+      } else {
+        gameState.currentRound++;
+        updateScoreboardUI();
+        setupRoundUI();
+      }
+    }
+
+    // 10. SURVEY HISTORY RENDERER (COMPACT)
+    function renderHistoryUI() {
+      const countBadge = document.getElementById('history-count-badge');
+      const emptyBox = document.getElementById('history-empty');
+      const listContainer = document.getElementById('history-list-container');
+      const tbody = document.getElementById('history-tbody');
+
+      countBadge.textContent = `${gameState.history.length}`;
+
+      if (gameState.history.length === 0) {
+        emptyBox.classList.remove('hidden');
+        listContainer.classList.add('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      listContainer.classList.remove('hidden');
+
+      tbody.innerHTML = gameState.history.map(entry => {
+        const teamBadgeColor = entry.teamNum === 1
+          ? 'bg-wrapped-lime/15 text-wrapped-lime border-wrapped-lime/30'
+          : 'bg-wrapped-pink/15 text-wrapped-pink border-wrapped-pink/30';
+
+        const inTop100 = entry.song.rank <= 100;
+        const rankCell = inTop100
+          ? `<span class="font-display text-base ${entry.song.rank <= 10 ? 'text-wrapped-yellow font-black' : 'text-white font-extrabold'}">#${entry.song.rank}</span>`
+          : `<span class="inline-block px-2 py-0.5 rounded bg-red-500/15 border border-red-500/30 font-display text-[11px] font-extrabold text-red-400">&gt;100 (0 PTS)</span>`;
+
+        return `
+          <tr class="hover:bg-white/[0.03] transition">
+            <td class="py-2.5 px-3">${rankCell}</td>
+            <td class="py-2.5 px-3">
+              <p class="font-bold text-white text-xs sm:text-sm">${escapeHtml(entry.song.title)}</p>
+              <p class="text-[11px] text-zinc-400">${escapeHtml(entry.song.artist)}</p>
+            </td>
+            <td class="py-2.5 px-3 text-right">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-bold ${teamBadgeColor}">
+                ${escapeHtml(entry.teamName)} ${entry.wonRound ? '👑' : ''}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // 11. VICTORY CHAMPION SCREEN (CLEAN)
+    function showVictoryScreen() {
+      sfxVictory();
+      launchConfetti();
+
+      const winnerName = gameState.team1Wins >= TARGET_WINS ? gameState.team1Name : gameState.team2Name;
+
+      document.getElementById('view-game').classList.add('hidden');
+      document.getElementById('view-game').classList.remove('flex');
+      document.getElementById('view-victory').classList.remove('hidden');
+
+      document.getElementById('victory-winner-name').textContent = winnerName.toUpperCase();
+      document.getElementById('victory-t1-name').textContent = gameState.team1Name;
+      document.getElementById('victory-t1-score').textContent = gameState.team1Wins;
+      document.getElementById('victory-t2-name').textContent = gameState.team2Name;
+      document.getElementById('victory-t2-score').textContent = gameState.team2Wins;
+    }
+
+    // 12. RESET & MODAL CONTROLS
+    function confirmResetModal() {
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function resetGameToSetup() {
+      closeConfirmModal();
+      document.getElementById('view-game').classList.add('hidden');
+      document.getElementById('view-game').classList.remove('flex');
+      document.getElementById('view-victory').classList.add('hidden');
+      document.getElementById('btn-reset-header').classList.add('hidden');
+      document.getElementById('btn-reset-header').classList.remove('flex');
+      document.getElementById('view-setup').classList.remove('hidden');
+    }
+
+    // 13. XSS ESCAPE UTILITY
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // 14. WRAPPED CONFETTI CELEBRATION
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#1ED760', '#FF2E93', '#00F0FF', '#FFE600', '#7D2AE8'];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.5 + 2,
+        vx: (Math.random() - 0.5) * 2.5,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 8
+      }));
+
+      let frames = 0;
+      function draw() {
+        frames++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (frames < 180) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
